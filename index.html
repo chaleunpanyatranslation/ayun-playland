@@ -896,10 +896,12 @@ button:focus-visible{outline:.6vmin solid var(--sea);outline-offset:.4vmin}
 .aq-hun .emo{font-size:4vmin}.hungry .aq-hun{display:grid;animation:bob 1s ease-in-out infinite}
 .aq-heart{position:absolute;top:-5vmin;left:40%;font-style:normal;font-size:5vmin;animation:aqUp 1.2s forwards;pointer-events:none}
 @keyframes aqUp{to{transform:translateY(-8vmin);opacity:0}}
-.aq-trash{position:absolute;transform:translate(-50%,-50%) rotate(var(--r));background:none;padding:1vmin;z-index:2}
-.aq-trash .emo{font-size:8vmin;filter:saturate(.7)}
-.aq-trash.sinking{animation:aqSink 2.6s ease-in-out infinite alternate}
-@keyframes aqSink{to{transform:translate(-50%,-30%) rotate(calc(var(--r) * -1))}}
+.aq-trash{position:absolute;translate:-50% -50%;padding:1vmin;z-index:3;touch-action:none;cursor:grab}
+.aq-trash .emo{font-size:8.5vmin;filter:saturate(.7);display:block;rotate:var(--r)}
+.aq-trash.sinking .emo{animation:aqSink 2.6s ease-in-out infinite alternate}
+@keyframes aqSink{to{transform:translateY(3vmin) rotate(12deg)}}
+.aq-trash.decoy .emo{filter:none;font-size:7.5vmin}
+.dragging{z-index:50!important}
 .aq-food{position:absolute;width:2vmin;height:2vmin;border-radius:50%;background:#C8702A;transform:translate(-50%,-50%);box-shadow:1.4vmin .8vmin 0 -.3vmin #D9883A,-1.2vmin 1vmin 0 -.4vmin #B85F20;z-index:2}
 .aq-spot{position:absolute;bottom:1.5%;width:14vmin;height:14vmin;margin-left:-7vmin;border:.7vmin dashed rgba(255,255,255,.95);border-radius:50%;display:grid;place-items:center;animation:aqSpot 1.6s ease-in-out infinite}
 @keyframes aqSpot{50%{border-color:rgba(255,255,255,.4)}}
@@ -907,11 +909,11 @@ button:focus-visible{outline:.6vmin solid var(--sea);outline-offset:.4vmin}
 .aq-spot.full{border:none;animation:none}.aq-grown{animation:popIn .4s cubic-bezier(.3,1.6,.5,1)}.aq-grown .emo{font-size:13vmin}
 .aq-tools{position:absolute;left:0;right:0;bottom:calc(2vmin + env(safe-area-inset-bottom,0px));height:18vmin;display:flex;justify-content:center;align-items:center;gap:3vmin}
 .aq-bin{display:flex;flex-direction:column;align-items:center}.aq-bin .emo{font-size:12vmin}.aq-bin b{font-size:2.8vmin;font-weight:900}
-.aq-shaker{background:#fff;border-radius:4vmin;padding:1vmin 5vmin;display:flex;flex-direction:column;align-items:center;box-shadow:0 1vmin 0 rgba(0,0,0,.2)}
+.aq-shaker{touch-action:none;background:#fff;border-radius:4vmin;padding:1vmin 5vmin;display:flex;flex-direction:column;align-items:center;box-shadow:0 1vmin 0 rgba(0,0,0,.2)}
 .aq-shaker .emo{font-size:10vmin}.aq-shaker b{font-size:3.2vmin;font-weight:900}.aq-shaker span{font-size:2vmin;font-weight:800;color:var(--ink-2)}
 .aq-plant{width:15vmin;height:15vmin;background:#fff;border-radius:50%;display:grid;place-items:center;box-shadow:0 1vmin 0 rgba(0,0,0,.18);touch-action:none;z-index:5}
 .aq-plant .emo{font-size:10vmin}
-.aq-col{display:flex;flex-direction:column;align-items:center;background:none;gap:.4vmin}
+.aq-col{touch-action:none;display:flex;flex-direction:column;align-items:center;background:none;gap:.4vmin}
 .aq-col i{width:11vmin;height:11vmin;border-radius:50%;background:var(--c);border:.8vmin solid #fff;box-shadow:0 .8vmin 0 rgba(0,0,0,.18);transition:transform .2s}
 .aq-col b{font-size:2.8vmin;font-weight:900}.aq-col.sel i{transform:scale(1.18);box-shadow:0 0 0 .8vmin var(--ink)}
 .aq-tasks{display:flex;gap:1vmin}
@@ -1038,6 +1040,41 @@ button:focus-visible{outline:.6vmin solid var(--sea);outline-offset:.4vmin}
 @media (max-aspect-ratio:1/1){.sp-mate .sp-kid{width:14vmin}.sp-mates{gap:1vmin}}
 
 .aq-decoy{position:absolute;transform:translate(-50%,-50%);background:none;padding:1vmin;z-index:2}.aq-decoy .emo{font-size:7vmin}
+
+.aq-hook{position:absolute;left:50%;top:4%;translate:-50% 0;z-index:6;touch-action:none;padding:1vmin}
+.aq-hook .emo{font-size:9vmin;display:block}
+.aq-line{position:absolute;left:50%;bottom:70%;width:.5vmin;height:60vmin;background:#5A4632;translate:-50% 0}
+.aq-fish.wild .aq-fbody{filter:saturate(.6)}
+.aq-catches{display:flex;gap:2vmin;min-width:20vmin;justify-content:center}
+.aq-catch{width:22vmin;height:14vmin;touch-action:none;animation:popIn .4s}.aq-catch svg{width:100%;height:100%}
+.aq-box{display:flex;flex-direction:column;align-items:center;position:relative}.aq-box .emo{font-size:13vmin}.aq-box b{font-size:3vmin;font-weight:900}
+.aq-box[data-n]::after{content:attr(data-n);position:absolute;top:0;right:-1vmin;background:#F25C54;color:#fff;border-radius:50%;width:5vmin;height:5vmin;display:grid;place-items:center;font-weight:900;font-size:3vmin}
+.aq-kitchen{position:absolute;inset:0;z-index:8;background:linear-gradient(#FFF6E6 0 58%,#E8C9A0 58%);animation:popIn .4s}
+.aq-kitchen b{font-size:2.6vmin;font-weight:900;display:block;text-align:center}
+.ck-recipe{position:absolute;left:2%;top:4%;background:#fff;border-radius:2.4vmin;padding:1vmin 2vmin;box-shadow:0 .6vmin 0 rgba(0,0,0,.12)}.ck-recipe .emo{font-size:6vmin}
+.ck-box{position:absolute;left:2%;bottom:6%;width:26%;text-align:center}.ck-box>.emo{font-size:10vmin}
+.ck-fishes{display:flex;gap:1vmin;justify-content:center;margin-top:-5vmin}
+.ck-fish{width:13vmin;height:8.5vmin;touch-action:none;position:relative;z-index:2}.ck-fish svg{width:100%;height:100%}
+.ck-sink{position:absolute;left:30%;bottom:8%;width:22%;text-align:center}.ck-sink>.emo{font-size:8vmin}
+.ck-basin{display:flex;justify-content:center;flex-wrap:wrap;min-height:10vmin;background:#BFE3F5;border:.8vmin solid #9CC7DD;border-radius:0 0 4vmin 4vmin;margin-top:-1vmin}
+.ck-basin .ck-fish{width:11vmin;height:7vmin}
+.ck-stove{position:absolute;left:55%;bottom:6%;width:24%;height:60%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end}
+.ck-pan{width:24vmin;height:14vmin;background:radial-gradient(ellipse at 50% 40%,#5C5F6E,#2D3047);border-radius:50%;position:relative;touch-action:none;box-shadow:inset 0 -1vmin 0 rgba(0,0,0,.3);z-index:2}
+.ck-pan::after{content:'';position:absolute;right:-10vmin;top:45%;width:11vmin;height:2vmin;background:#2D3047;border-radius:1vmin}
+.ck-in{position:absolute;inset:12% 10%;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;font-style:normal;transition:filter 2s}
+.ck-in .ck-fish{width:9vmin;height:6vmin}.ck-sp .emo{font-size:3.6vmin}
+.ck-in.done{filter:sepia(.9) saturate(2.2) hue-rotate(-15deg) brightness(.85)}
+.ck-in.flipped .ck-fish{transform:scaleX(-1)!important}
+.ck-fire{width:22vmin;height:3vmin;border-radius:50%;background:radial-gradient(ellipse,#FFC23C,#F25C54 60%,transparent 70%);opacity:0;transition:opacity .4s}
+.ck-hot .ck-fire{opacity:1;animation:bob .3s infinite}
+.ck-hot .ck-pan::before{content:'♨️';position:absolute;left:40%;top:-7vmin;font-size:6vmin;animation:aqUp 1.2s infinite}
+.ck-knob{background:#fff;border-radius:3vmin;padding:.6vmin 2vmin;margin-top:1vmin;box-shadow:0 .6vmin 0 rgba(0,0,0,.2)}.ck-knob .emo{font-size:5vmin}
+.ck-bar{width:22vmin;height:1.6vmin;background:#fff;border-radius:99px;overflow:hidden;margin-top:1vmin;display:block}.ck-bar u{display:block;height:100%;width:0;background:#FF8C42}
+.ck-plate{position:absolute;right:2%;bottom:8%;width:18%;text-align:center}.ck-plate>.emo{font-size:12vmin}
+.ck-dish{position:absolute;left:50%;top:30%;translate:-50% 0;display:flex;filter:sepia(.9) saturate(2.2) hue-rotate(-15deg) brightness(.85)}.ck-dish .ck-fish{width:9vmin;height:6vmin}.ck-dish .ck-sp{display:none}
+.ck-ing,.ck-spat{touch-action:none;background:#fff;border-radius:3vmin;padding:.6vmin 1.6vmin;box-shadow:0 .8vmin 0 rgba(0,0,0,.15);text-align:center}
+.ck-ing .emo,.ck-spat .emo{font-size:8vmin;display:block}.ck-ing b,.ck-spat b{font-size:2.6vmin;font-weight:900}
+.aq-kitchen[data-s=wash] .ck-sink,.aq-kitchen[data-s=pan] .ck-pan,.aq-kitchen[data-s=season] .ck-pan,.aq-kitchen[data-s=fire] .ck-knob,.aq-kitchen[data-s=plate] .ck-plate{animation:bsGlow 1s ease-in-out infinite}
 
 </style>
 </head><body>
@@ -3087,7 +3124,7 @@ const LVP = (() => { const v = store.get('lv', {}); return v && typeof v === 'ob
 function lvDone(g, l) { if ((LVP[g] || 0) < l) { LVP[g] = l; store.set('lv', LVP); } }
 const lvOpen = g => settings.allLv ? LVN[g] : Math.min(LVN[g], (LVP[g] || 0) + 1);
 /* level helpers: lvl(sc) is 1-based; band(L, [a,b,c...]) picks by thresholds */
-const lvl = sc => sc.lv ? Math.min(LVN[sc.name] || 99, Math.round(sc.lv * 1.4) + 3) : 1;
+const lvl = sc => sc.lv ? Math.min(LVN[sc.name] || 99, Math.round(sc.lv * 1.7) + 7) : 1;
 /* ord: running number of the game's own (non-mixed) levels, for cycling content without gaps */
 const ord = sc => { const L = sc.lv || 1; return L - Math.floor(L / 5) * 2 - (L % 5 >= 2 ? 1 : 0); };
 const band = (L, cuts, vals) => { let i = 0; while (i < cuts.length && L > cuts[i]) i++; return vals[i]; };
@@ -3551,7 +3588,7 @@ GROUPS.push({ id: 'z', zh: '字母恐龙', en: 'ABC Dinos', ids: [] });
 AZ.forEach(d => reg('z', d.l, d.l + ' ' + d.zh, d.l + ' ' + d.en, d.art));
 const AZ_C = ['#F25C54', '#FF8C42', '#E0A800', '#4CAF50', '#1FA99A', '#2E86DE', '#7356C0', '#E05BA8'];
 const azLetter = (d, cls = '') => `<b class="az-letter ${cls}" style="--c:${AZ_C[AZ.indexOf(d) % 8]}">${d.l}<small>${d.l.toLowerCase()}</small></b>`;
-const hardL = sc => Math.round(lvl(sc) * 1.2) + 8; // v6 games start harder
+const hardL = sc => Math.round(lvl(sc) * 1.25) + 12; // v6 games start harder
 const azSay = d => say(`${d.l}，${d.zh}`, `${d.l} is for ${d.en}`);
 
 /* shared helpers for v6 games */
@@ -3674,31 +3711,40 @@ ${blank ? '' : `<path d="M50 20 Q44 40 50 60 M62 16 Q56 40 62 64" stroke="${lt}"
 const AQ_COL = [['红色', 'red', '#F25C54'], ['黄色', 'yellow', '#FFC23C'], ['蓝色', 'blue', '#4FA3E0'], ['绿色', 'green', '#6CC24A'], ['紫色', 'purple', '#9B7BE0'], ['橙色', 'orange', '#FF8C42']];
 const AQ_TRASH = [['🥤', '杯子', 'cup'], ['🧃', '果汁盒', 'juice box'], ['🥫', '罐头', 'can'], ['👟', '旧鞋子', 'old shoe'], ['🍌', '香蕉皮', 'banana peel'], ['🧦', '袜子', 'sock'], ['🍾', '瓶子', 'bottle'], ['📰', '旧报纸', 'newspaper']];
 const AQ_PLANT = [['🌿', '水草', 'water plant'], ['🪸', '珊瑚', 'coral'], ['🌱', '小苗', 'sprout'], ['🍀', '四叶草', 'clover']];
-const AQ_TASK = { trash: ['🗑️', '清理垃圾', 'Clean up'], feed: ['🍤', '喂小鱼', 'Feed'], plant: ['🌿', '种水草', 'Plant'], color: ['🎨', '给鱼上色', 'Color'] };
+const AQ_TASK = { trash: ['🗑️', '清理垃圾', 'Clean up'], feed: ['🍤', '喂小鱼', 'Feed'], plant: ['🌿', '种水草', 'Plant'], color: ['🎨', '给鱼上色', 'Color'], fish: ['🎣', '钓鱼', 'Fishing'], cook: ['🍳', '做鱼', 'Cooking'] };
 GROUPS.push({ id: 'q', zh: '鱼缸', en: 'Aquarium', ids: [] });
 AQ_COL.forEach(c => reg('q', c[1], c[0].replace('色', '') + '色小鱼', c[1] + ' fish', () => fishSVG(c[2], AQ_COL.indexOf(c) % 3)));
 [['puffer', '🐡', '河豚', 'pufferfish'], ['shrimp', '🦐', '小虾', 'shrimp'], ['snail', '🐌', '蜗牛', 'snail'], ['coral', '🪸', '珊瑚', 'coral'], ['weed', '🌿', '水草', 'water plant'], ['turtle', '🐢', '小乌龟', 'turtle']].forEach(a => reg('q', a[0], a[2], a[3], () => E(a[1])));
 
+const AQ_ING = [['🧂', '盐', 'salt'], ['🫚', '姜', 'ginger'], ['🧄', '蒜', 'garlic'], ['🌶️', '辣椒', 'chili'], ['🧅', '洋葱', 'onion'], ['🍋', '柠檬', 'lemon']];
+const AQ_BAD = [['🍭', '糖果', 'candy'], ['🧦', '袜子', 'sock'], ['🧸', '玩具熊', 'teddy bear'], ['🖍️', '蜡笔', 'crayon']];
 SCENES.aquarium = sc => {
   const G = GAMES.find(g => g.id === 'aquarium'), L = hardL(sc), O = ord(sc);
-  const nT = band(L, [8, 16, 26], [1, 2, 3, 4]), base = ['trash', 'feed', 'plant', 'color'], s0 = (O - 1) % 4;
-  const tasks = Array.from({ length: nT }, (_, i) => base[(s0 + i) % 4]);
+  const nT = band(L, [16, 26, 36], [2, 3, 4, 5]), base = ['trash', 'fish', 'feed', 'plant', 'color'], s0 = (O - 1) % 5;
+  const tasks = (window.AQ_FORCE || []).slice();
+  if (!tasks.length) for (let i = 0; i < nT; i++) { const t = base[(s0 + i) % 5]; tasks.push(t); if (t === 'fish') tasks.push('cook'); }
   const nFish = band(L, [8, 18, 28, 40], [2, 3, 4, 5, 6]), nTrash = band(L, [10, 20, 30, 40], [3, 4, 5, 6, 7]), nDecoy = band(L, [18, 34], [0, 1, 2]), sink = L > 20;
-  const nPlant = band(L, [10, 22], [2, 3, 4]), matchPlant = L > 18, nPal = band(L, [10, 20], [3, 4, 6]), matchColor = L > 14;
-  const nHungry = Math.min(nFish, band(L, [12, 24], [1, 2, 3]) + (L > 30 ? 1 : 0));
+  const nPlant = band(L, [10, 22, 40], [2, 3, 4, 5]), matchPlant = L > 18, nPal = band(L, [10, 20], [3, 4, 6]), matchColor = L > 14;
+  const nHungry = Math.min(nFish, band(L, [12, 24, 40], [1, 2, 3, 4]));
+  const nCatch = band(L, [24, 36, 46], [1, 2, 3, 3]), nWild = nCatch + (L > 30 ? 1 : 0);
+  const nIng = band(L, [24, 34, 44], [1, 2, 3, 4]), nBad = band(L, [26, 38], [0, 1, 2]), flip = L > 30;
   const bar = topbar(sc, '小鱼缸', 'Aquarium', '#1F7FB8', `<div class="aq-tasks">${tasks.map(t => `<i data-t="${t}">${E(AQ_TASK[t][0])}</i>`).join('')}</div>`);
   sc.el.insertAdjacentHTML('beforeend', `<div class="aq-room"></div><div class="aq-tank"><div class="aq-water"></div><div class="aq-murk"></div><div class="aq-sand"></div><div class="aq-bub"><i></i><i></i><i></i><i></i><i></i></div><div class="aq-layer"></div></div><div class="aq-tools"></div>`);
   const tank = $('.aq-tank', sc.el), layer = $('.aq-layer', sc.el), tools = $('.aq-tools', sc.el), murk = $('.aq-murk', sc.el);
   const pal = AQ_COL.slice(0, nPal);
-  const fish = Array.from({ length: nFish }, (_, i) => ({ i, shape: i % 3, col: tasks.includes('color') ? null : pick(AQ_COL)[2], want: matchColor ? pal[i % pal.length] : null, x: rand(15, 85), y: rand(18, 62), tx: 50, ty: 40, sp: rand(4, 7) * (1 + L / 50), hungry: false, size: 1 - (i % 3) * .12 }));
-  fish.forEach(f => {
-    f.el = h(`<button class="aq-fish" data-i="${f.i}" style="--s:${f.size}"><div class="aq-fbody">${fishSVG(f.col, f.shape)}</div><i class="aq-want"></i><i class="aq-hun">${E('🍤')}</i></button>`);
-    layer.appendChild(f.el); f.lane = 16 + (f.i + .5) * (50 / nFish); f.y = f.lane; f.tx = rand(10, 90); f.ty = f.lane;
-  });
-  let slow = 1, ti = -1, task = null, lock = true, selCol = null, food = [];
+  const fish = [];
+  function addFish(o) {
+    const f = Object.assign({ i: fish.length, shape: fish.length % 3, col: null, want: null, x: rand(15, 85), sp: rand(4, 7) * (1 + L / 50), hungry: false, size: 1 - (fish.length % 3) * .12 }, o);
+    f.el = h(`<button class="aq-fish${f.wild ? ' wild' : ''}" data-i="${f.i}" style="--s:${f.size}"><div class="aq-fbody">${fishSVG(f.col, f.shape)}</div><i class="aq-want"></i><i class="aq-hun">${E('🍤')}</i></button>`);
+    layer.appendChild(f.el); f.y = f.lane; f.tx = rand(10, 90); f.ty = f.lane; fish.push(f); return f;
+  }
+  for (let i = 0; i < nFish; i++) addFish({ lane: 16 + (i + .5) * (50 / nFish), col: tasks.includes('color') ? null : pick(AQ_COL)[2], want: matchColor ? pal[i % pal.length] : null });
+  const pets = () => fish.filter(f => !f.wild);
+  let slow = 1, ti = -1, task = null, lock = true, food = [];
   sc.raf(() => {
     const dt = 1 / 60;
     fish.forEach(f => {
+      if (f.caught) return;
       const tgt = f.chase && f.chase.isConnected ? { x: f.chase._x, y: f.chase._y } : null;
       const tx = tgt ? tgt.x : f.tx, ty = tgt ? tgt.y : f.ty, dx = tx - f.x, dy = ty - f.y, d = Math.hypot(dx, dy);
       if (!tgt && d < 2) { f.tx = f.x < 50 ? rand(60, 92) : rand(8, 40); f.ty = clamp(f.lane + rand(-6, 6), 12, 68); }
@@ -3711,69 +3757,77 @@ SCENES.aquarium = sc => {
     food.forEach(p => { if (!p.isConnected) return; p._y = Math.min(p._y + 6 * dt, 66); p.style.top = p._y + '%'; });
     food = food.filter(p => p.isConnected);
   });
-  const done = new Set();
-  function tick(t) { const i = $(`.aq-tasks i[data-t="${t}"]`, bar); i.classList.add('on'); restart(i, 'hop'); }
+  const tankPct = pt => { const r = tank.getBoundingClientRect(); return { x: (pt.x - r.left) / r.width * 100, y: (pt.y - r.top) / r.height * 100 }; };
+  const fishAt = (pt, list, pad = 24) => { const d = f => { const r = f.el.getBoundingClientRect(); return Math.hypot(r.left + r.width / 2 - pt.x, r.top + r.height / 2 - pt.y); }; return list.filter(f => !f.caught && inside(pt, f.el, pad)).sort((a, b) => d(a) - d(b))[0]; };
+  function finish(zh, en, ms = 2400) { lock = true; sc.after(700, () => { say(zh, en); sfx.ding(); }); sc.after(ms, () => { lock = false; next(); }); }
+  function tick(t) { const i = $(`.aq-tasks i[data-t="${t}"]:not(.on)`, bar); if (i) { i.classList.add('on'); restart(i, 'hop'); } }
   function next() {
-    if (task) { done.add(task); tick(task); }
-    ti++; tools.innerHTML = ''; selCol = null; slow = 1; task = tasks[ti];
+    if (task) tick(task);
+    ti++; tools.innerHTML = ''; slow = 1; task = tasks[ti]; stage = '';
+    const kit = $('.aq-kitchen', sc.el); if (kit && task !== 'cook') kit.remove();
     if (!task) {
-      lock = true; fish.forEach(f => f.el.classList.add('happy')); slow = 2.2; sfx.splash();
-      say('鱼缸干干净净，小鱼开开心心！', 'A clean tank and happy fish!');
+      lock = true; pets().forEach(f => f.el.classList.add('happy')); slow = 2.2; sfx.splash();
+      say(tasks.includes('cook') ? '鱼缸干干净净，还做了一盘香喷喷的鱼！' : '鱼缸干干净净，小鱼开开心心！', 'All jobs done. Great work!');
       sc.after(2600, () => celebrate(sc, groupIds('q'), () => { }));
       return;
     }
-    lock = false; $$('.aq-tasks i', bar).forEach(i => i.classList.toggle('cur', i.dataset.t === task));
-    ({ trash: startTrash, feed: startFeed, plant: startPlant, color: startColor })[task]();
+    lock = false; $$('.aq-tasks i', bar).forEach(i => i.classList.toggle('cur', i.dataset.t === task && !i.classList.contains('on')));
+    ({ trash: startTrash, feed: startFeed, plant: startPlant, color: startColor, fish: startFish, cook: startCook })[task]();
   }
-  /* --- trash --- */
+  /* --- trash: drag each piece into the bin --- */
   let trashLeft = 0;
   function startTrash() {
-    const spots = scatter(nTrash, 10, 88, sink ? 14 : 62, sink ? 52 : 74);
     trashLeft = nTrash; murk.style.opacity = .55;
-    spots.forEach(([px, py], i) => {
-      const t = AQ_TRASH[(i + O) % AQ_TRASH.length];
-      const el = h(`<button class="aq-trash${sink ? ' sinking' : ''}" style="left:${px}%;top:${py}%;--r:${randi(-30, 30)}deg">${E(t[0])}</button>`);
-      el._t = t; layer.appendChild(el);
-    });
-    scatter(nDecoy, 10, 88, 66, 76).forEach(([px, py], i) => layer.insertAdjacentHTML('beforeend', `<button class="aq-decoy" style="left:${px}%;top:${py}%">${E(['🐚', '💎'][i % 2])}</button>`));
     tools.innerHTML = `<div class="aq-bin">${E('🗑️')}<b>垃圾桶</b></div>`;
-    say(nDecoy ? `鱼缸里有${zhN(nTrash)}个垃圾，捞出来！贝壳和宝石是装饰，不要捞哦。` : `鱼缸里有${zhN(nTrash)}个垃圾，点一点，捞出来！`, nDecoy ? 'Scoop out the trash, but leave the shells and gems!' : `There's trash in the tank. Tap to scoop it out!`);
+    const bin = $('.aq-bin', tools);
+    const items = scatter(nTrash, 10, 88, sink ? 14 : 60, sink ? 52 : 74).map(([px, py], i) => { const t = AQ_TRASH[(i + O) % AQ_TRASH.length]; const el = h(`<div class="aq-trash${sink ? ' sinking' : ''}" style="left:${px}%;top:${py}%;--r:${randi(-30, 30)}deg">${E(t[0])}</div>`); el._t = t; return el; })
+      .concat(scatter(nDecoy, 10, 88, 66, 76).map(([px, py], i) => { const el = h(`<div class="aq-trash decoy" style="left:${px}%;top:${py}%;--r:0deg">${E(['🐚', '💎'][i % 2])}</div>`); return el; }));
+    items.forEach(el => {
+      layer.appendChild(el);
+      draggable(sc, el, {
+        onStart() { el.classList.remove('sinking'); },
+        onDrop(el, pt) {
+          if (lock || !inside(pt, bin, 40)) return false;
+          if (el.classList.contains('decoy')) { sfx.boing(); say('这是鱼缸的装饰，不是垃圾，放回去！', "That's a decoration, not trash!"); return false; }
+          el.remove(); sfx.pop(); restart(bin, 'hop'); say(el._t[1], el._t[2]);
+          trashLeft--; murk.style.opacity = .55 * trashLeft / nTrash;
+          if (!trashLeft) finish('垃圾清理干净啦！', 'All the trash is gone!');
+          return true;
+        }
+      });
+    });
+    say(nDecoy ? `把${zhN(nTrash)}个垃圾拖进垃圾桶！贝壳和宝石是装饰，不要扔。` : `鱼缸里有${zhN(nTrash)}个垃圾，用手指拖到垃圾桶里！`, nDecoy ? 'Drag the trash into the bin, but keep the shells and gems!' : 'Drag the trash into the bin!');
   }
-  sc.on(layer, 'pointerdown', e => {
-    const dc = e.target.closest('.aq-decoy'); if (dc && !lock) { sfx.boing(); restart(dc, 'shake'); say('这是鱼缸的装饰，不是垃圾哦！', "That's a decoration, not trash!"); return; }
-    const t = e.target.closest('.aq-trash'); if (!t || lock || task !== 'trash' || t.dataset.gone) return;
-    t.dataset.gone = 1; sfx.splash(); say(t._t[1], t._t[2]);
-    const bin = $('.aq-bin', tools); flyTo(t, bin, { html: t.innerHTML, dur: 600 }).then(() => { sfx.pop(); if (bin.isConnected) restart(bin, 'hop'); });
-    t.remove(); trashLeft--; murk.style.opacity = .55 * trashLeft / nTrash;
-    if (!trashLeft) { lock = true; sc.after(800, () => { say('垃圾清理干净啦！', 'All the trash is gone!'); sfx.ding(); }); sc.after(2400, () => { lock = false; next(); }); }
-  });
-  /* --- feed --- */
+  /* --- feed: drag the food jar over a hungry fish --- */
   let fedLeft = 0, fullWarn = 0;
   function startFeed() {
-    shuffle(fish).slice(0, nHungry).forEach(f => { f.hungry = true; f.el.classList.add('hungry'); });
+    shuffle(pets()).slice(0, nHungry).forEach(f => { f.hungry = true; f.el.classList.add('hungry'); });
     fedLeft = nHungry;
-    tools.innerHTML = `<button class="aq-shaker">${E('🫙')}<b>鱼食</b><span>Food</span></button>`;
-    say(nHungry > 1 ? `有${zhN(nHungry)}条小鱼饿了，点鱼食喂它们。一次一点点哦！` : '小鱼饿了，点鱼食喂它。一次一点点哦！', 'Some fish are hungry. Tap the food — just a little each time!');
+    tools.innerHTML = `<div class="aq-shaker">${E('🫙')}<b>鱼食</b><span>Food</span></div>`;
+    const jar = $('.aq-shaker', tools);
+    draggable(sc, jar, {
+      onDrop(el, pt) {
+        if (lock || !inside(pt, tank)) return false;
+        const p0 = tankPct(pt), f = pets().filter(x => x.hungry && !x.chase).sort((a, b) => Math.hypot(a.x - p0.x, a.y - p0.y) - Math.hypot(b.x - p0.x, b.y - p0.y))[0];
+        if (!f) { if (!fedLeft && fullWarn++ < 2) say('小鱼吃饱了，喂太多水会变脏哦！', "They're full! Too much food makes the water dirty."); return false; }
+        tone(900, .05, 'triangle', .1); tone(1200, .05, 'triangle', .08, .06);
+        const p = h(`<i class="aq-food"></i>`); p._x = clamp(p0.x, 4, 96); p._y = clamp(p0.y, 4, 66); p.style.left = p._x + '%'; p.style.top = p._y + '%';
+        layer.appendChild(p); food.push(p); f.chase = p;
+        return false;
+      }
+    });
+    say(nHungry > 1 ? `有${zhN(nHungry)}条小鱼饿了。把鱼食拖到饿的小鱼旁边！` : '小鱼饿了，把鱼食拖到它旁边！', 'Drag the food over a hungry fish!');
   }
   function eat(f) {
     sfx.chomp(); f.hungry = false; f.el.classList.remove('hungry'); restart(f.el, 'hop');
     f.el.insertAdjacentHTML('beforeend', '<i class="aq-heart">💖</i>'); sc.after(1200, () => { const h2 = $('.aq-heart', f.el); if (h2) h2.remove(); });
     fedLeft--;
-    if (!fedLeft) { lock = true; sc.after(600, () => { say('小鱼都吃饱啦！', 'All the fish are full!'); sfx.ding(); }); sc.after(2200, () => { lock = false; next(); }); }
+    if (!fedLeft) finish('小鱼都吃饱啦！', 'All the fish are full!', 2200);
   }
-  sc.on(tools, 'click', e => {
-    const s = e.target.closest('.aq-shaker'); if (!s || lock || task !== 'feed') return;
-    restart(s, 'shake');
-    const f = fish.find(x => x.hungry && !x.chase);
-    if (!f) { if (fedLeft) return; if (fullWarn++ < 2) say('小鱼吃饱了，喂太多水会变脏哦！', "They're full! Too much food makes the water dirty."); return; }
-    tone(900, .05, 'triangle', .1); tone(1200, .05, 'triangle', .08, .06);
-    const p = h(`<i class="aq-food"></i>`); p._x = clamp(f.x + rand(-6, 6), 6, 94); p._y = 4; p.style.left = p._x + '%'; p.style.top = '4%';
-    layer.appendChild(p); food.push(p); f.chase = p;
-  });
   /* --- plants --- */
   let plantLeft = 0;
   function startPlant() {
-    const xs = Array.from({ length: nPlant }, (_, i) => 12 + (76 / Math.max(1, nPlant - 1)) * i + (nPlant === 1 ? 38 : 0));
+    const xs = Array.from({ length: nPlant }, (_, i) => 10 + (80 / Math.max(1, nPlant - 1)) * i);
     const kinds = Array.from({ length: nPlant }, (_, i) => AQ_PLANT[(i + O) % AQ_PLANT.length]);
     xs.forEach((x, i) => layer.insertAdjacentHTML('beforeend', `<div class="aq-spot" data-k="${matchPlant ? kinds[i][1] : '*'}" style="left:${x}%">${matchPlant ? `<span class="aq-ghost">${E(kinds[i][0])}</span>` : ''}</div>`));
     tools.innerHTML = shuffle(kinds).map(k => `<div class="aq-plant" data-k="${k[1]}">${E(k[0])}</div>`).join('');
@@ -3785,54 +3839,173 @@ SCENES.aquarium = sc => {
         if (!sp) return false;
         if (sp.dataset.k !== '*' && sp.dataset.k !== el.dataset.k) { sfx.boing(); say(`这里要种${sp.dataset.k}`, 'Find the matching plant'); return false; }
         sp.classList.add('full'); sp.innerHTML = `<span class="aq-grown">${el.innerHTML}</span>`; el.remove(); sfx.pop(); say(el.dataset.k, AQ_PLANT.find(k => k[1] === el.dataset.k)[2]);
-        if (!--plantLeft) { lock = true; sc.after(600, () => { say('水草种好啦，小鱼有家啦！', 'The plants are in. The fish have a home!'); sfx.ding(); }); sc.after(2400, () => { lock = false; next(); }); }
+        if (!--plantLeft) finish('水草种好啦，小鱼有家啦！', 'The plants are in. The fish have a home!');
         return true;
       }
     }));
     say(matchPlant ? '把水草种到一样的影子上！' : '把水草拖到沙子上的圆圈里！', matchPlant ? 'Plant each one on its matching shadow!' : 'Drag the plants onto the sand circles!');
   }
-  /* --- colour --- */
+  /* --- colour: drag paint onto a fish --- */
   function startColor() {
-    slow = .35;
-    tools.innerHTML = pal.map(p => `<button class="aq-col" data-c="${p[2]}" style="--c:${p[2]}"><i></i><b>${p[0]}</b></button>`).join('');
-    fish.forEach(f => { if (f.want) { const w = $('.aq-want', f.el); w.style.background = f.want[2]; f.el.classList.add('wants'); } });
-    say(matchColor ? '小鱼头上的泡泡是它想要的颜色。先选颜色，再点小鱼！' : '先选一个颜色，再点小鱼，给它涂上颜色！', matchColor ? "Each fish's bubble shows its color. Pick the color, then tap the fish!" : 'Pick a color, then tap a fish to paint it!');
+    slow = .3;
+    tools.innerHTML = pal.map(p => `<div class="aq-col" data-c="${p[2]}" style="--c:${p[2]}"><i></i><b>${p[0]}</b></div>`).join('');
+    pets().forEach(f => { if (f.want) { $('.aq-want', f.el).style.background = f.want[2]; f.el.classList.add('wants'); } });
+    $$('.aq-col', tools).forEach(b => draggable(sc, b, {
+      onDrop(el, pt) {
+        if (lock) return false;
+        const f = fishAt(pt, pets().filter(x => !x.col)) || fishAt(pt, pets()); if (!f) return false;
+        const c = el.dataset.c, p = AQ_COL.find(x => x[2] === c);
+        if (f.col) { restart(f.el, 'hop'); say('这条已经涂好啦', 'This one is done'); return false; }
+        if (f.want && f.want[2] !== c) { sfx.boing(); restart(f.el, 'shake'); say(`这条小鱼想要${f.want[0]}`, `This fish wants ${f.want[1]}`); return false; }
+        f.col = c; $('.aq-fbody', f.el).innerHTML = fishSVG(c, f.shape); f.el.classList.remove('wants'); sfx.twinkle(); restart(f.el, 'hop');
+        say(`${p[0]}的小鱼！`, `A ${p[1]} fish!`);
+        if (pets().every(x => x.col)) finish('小鱼都变漂亮啦！', 'Such colorful fish!');
+        return false;
+      }
+    }));
+    say(matchColor ? '把颜料拖到小鱼身上！小鱼头上的泡泡是它想要的颜色。' : '把颜料拖到小鱼身上，给它涂颜色！', matchColor ? "Drag paint onto each fish. Its bubble shows the color it wants!" : 'Drag paint onto a fish to color it!');
   }
-  sc.on(tools, 'click', e => {
-    const b = e.target.closest('.aq-col'); if (!b || task !== 'color' || lock) return;
-    selCol = b.dataset.c; $$('.aq-col', tools).forEach(x => x.classList.toggle('sel', x === b)); sfx.tap();
-    const p = AQ_COL.find(x => x[2] === selCol); say(p[0], p[1]);
-  });
-  sc.on(layer, 'pointerdown', e => {
-    const fe = e.target.closest('.aq-fish'); if (!fe || lock) return;
-    const f = fish[+fe.dataset.i];
-    if (task !== 'color') { restart(fe, 'hop'); sfx.squeak(); return; }
-    if (f.col) { restart(fe, 'hop'); return; }
-    if (!selCol) { say('先选一个颜色', 'Pick a color first'); restart(tools, 'shake'); return; }
-    if (f.want && f.want[2] !== selCol) { sfx.boing(); restart(fe, 'shake'); say(`这条小鱼想要${f.want[0]}`, `This fish wants ${f.want[1]}`); return; }
-    f.col = selCol; $('.aq-fbody', fe).innerHTML = fishSVG(selCol, f.shape); fe.classList.remove('wants'); sfx.twinkle(); restart(fe, 'hop');
-    const p = AQ_COL.find(x => x[2] === selCol); say(`${p[0]}的小鱼！`, `A ${p[1]} fish!`);
-    if (fish.every(x => x.col)) { lock = true; sc.after(700, () => { say('小鱼都变漂亮啦！', 'Such colorful fish!'); sfx.ding(); }); sc.after(2400, () => { lock = false; slow = 1; next(); }); }
-  });
+  /* --- fishing: hook the grey fish, then drag it into the box --- */
+  let caughtLeft = 0;
+  function startFish() {
+    slow = .45; caughtLeft = nCatch;
+    for (let i = 0; i < nWild; i++) addFish({ wild: true, col: '#8E9AA6', shape: 1, lane: rand(30, 62), size: .95, sp: rand(3, 5) * (1 + L / 60) });
+    tank.insertAdjacentHTML('beforeend', `<div class="aq-hook"><i class="aq-line"></i>${E('🪝')}</div>`);
+    const hook = $('.aq-hook', tank);
+    tools.innerHTML = `<div class="aq-catches"></div><div class="aq-box">${E('📦')}<b>收纳箱</b><span>${caughtLeft ? '' : ''}</span></div>`;
+    const box = $('.aq-box', tools), catches = $('.aq-catches', tools);
+    draggable(sc, hook, {
+      onDrop(el, pt) {
+        if (lock) return false;
+        const pet = fishAt(pt, pets(), 10);
+        const f = fishAt(pt, fish.filter(x => x.wild), 30);
+        if (!f) { if (pet) { sfx.boing(); restart(pet.el, 'shake'); say('这是宠物鱼，不能钓！要钓灰色的大鱼。', "That's a pet fish! Catch the grey fish."); } return false; }
+        if ($('.aq-catch', catches)) { say('先把钓到的鱼放进收纳箱', 'Put the fish in the box first'); return false; }
+        f.caught = true; sfx.splash(); tone(500, .1, 'triangle', .2); tone(800, .12, 'triangle', .2, .1);
+        const c = h(`<div class="aq-catch">${fishSVG('#8E9AA6', 1)}</div>`); catches.appendChild(c);
+        flyTo(f.el, c, { html: f.el.querySelector('.aq-fbody').innerHTML, dur: 650 }); f.el.remove();
+        say('钓到一条大鱼！把它拖进收纳箱。', 'Got one! Drag it into the box.');
+        draggable(sc, c, {
+          onDrop(el2, pt2) {
+            if (!inside(pt2, box, 40)) return false;
+            el2.remove(); sfx.pop(); restart(box, 'hop'); caughtLeft--;
+            box.dataset.n = nCatch - caughtLeft;
+            if (!caughtLeft) { const hk = $('.aq-hook', tank); if (hk) hk.remove(); finish('鱼都放进收纳箱啦！', 'All the fish are in the box!'); }
+            else say(`还要钓${zhN(caughtLeft)}条`, `${EN20[caughtLeft]} more to catch`);
+            return true;
+          }
+        });
+        return false;
+      }
+    });
+    say(`拿起鱼钩，拖到灰色的大鱼身上，钓${zhN(nCatch)}条！彩色的是宠物鱼，不能钓。`, `Drag the hook onto a grey fish. Catch ${EN20[nCatch]}! Leave the colorful pet fish.`);
+  }
+  /* --- cooking --- */
+  let stage = '', need = [], kit = null, cooked = false;
+  function startCook() {
+    need = shuffle(AQ_ING).slice(0, nIng);
+    const bad = shuffle(AQ_BAD).slice(0, nBad);
+    tank.insertAdjacentHTML('beforeend', `<div class="aq-kitchen">
+      <div class="ck-recipe"><b>菜谱</b><div>${E('🐟')}${need.map(n => E(n[0])).join('')}</div></div>
+      <div class="ck-box">${E('📦')}<b>收纳箱</b><div class="ck-fishes">${Array.from({ length: nCatch }, () => `<div class="ck-fish raw">${fishSVG('#8E9AA6', 1)}</div>`).join('')}</div></div>
+      <div class="ck-sink">${E('🚰')}<i class="ck-basin"></i><b>水池</b></div>
+      <div class="ck-stove"><div class="ck-pan"><i class="ck-in"></i></div><i class="ck-fire"></i><button class="ck-knob">${E('🔥')}<b>开火</b></button><i class="ck-bar"><u></u></i></div>
+      <div class="ck-plate">${E('🍽️')}<b>盘子</b></div></div>`);
+    kit = $('.aq-kitchen', tank);
+    tools.innerHTML = shuffle(need.concat(bad)).map(n => `<div class="ck-ing" data-k="${n[1]}">${E(n[0])}<b>${n[1]}</b></div>`).join('') + (flip ? `<div class="ck-spat">${E('🥄')}<b>锅铲</b></div>` : '');
+    stage = 'wash'; kit.dataset.s = 'wash'; cooked = false;
+    const sinkEl = $('.ck-sink', kit), pan = $('.ck-pan', kit), panIn = $('.ck-in', kit), plate = $('.ck-plate', kit), knob = $('.ck-knob', kit), barU = $('.ck-bar u', kit);
+    let washed = 0, inPan = 0, seasoned = 0;
+    const setStage = (s, zh, en) => { stage = s; kit.dataset.s = s; if (zh) say(zh, en); };
+    $$('.ck-fish', kit).forEach(fe => draggable(sc, fe, {
+      onDrop(el, pt) {
+        if (lock) return false;
+        if (el.classList.contains('raw')) {
+          if (inside(pt, pan, 30)) { say('先洗干净，再下锅！', 'Wash it first!'); sfx.boing(); return false; }
+          if (!inside(pt, sinkEl, 30)) return false;
+          el.classList.remove('raw'); el.classList.add('clean'); el.style.transform = ''; $('.ck-basin', sinkEl).appendChild(el); sfx.splash(); restart(sinkEl, 'hop');
+          washed++; say('洗干净啦！', 'All clean!');
+          if (washed === nCatch) setStage('pan', '把洗好的鱼拖到锅里！', 'Drag the clean fish into the pan!');
+          return true;
+        }
+        if (!inside(pt, pan, 30)) return false;
+        el.classList.remove('clean'); el.classList.add('cooking'); el.style.transform = ''; panIn.appendChild(el); sfx.pop(); inPan++;
+        if (inPan === nCatch) setStage('season', `看看菜谱，把${need.map(n => n[1]).join('、')}拖到锅里！`, 'Check the recipe and add the seasonings!');
+        return true;
+      }
+    }));
+    $$('.ck-ing', tools).forEach(ie => draggable(sc, ie, {
+      onDrop(el, pt) {
+        if (lock || !inside(pt, pan, 30)) return false;
+        const k = el.dataset.k;
+        if (stage !== 'season') { say(stage === 'wash' || stage === 'pan' ? '先把鱼放进锅里' : '调料已经放好啦', stage === 'wash' || stage === 'pan' ? 'Fish first!' : 'Seasoning is done'); return false; }
+        if (!need.some(n => n[1] === k)) { sfx.boing(); say(`${k}不能放进锅里！看看菜谱。`, `No ${(AQ_BAD.find(b => b[1] === k) || AQ_ING.find(b => b[1] === k))[2]} in the pan! Check the recipe.`); return false; }
+        el.remove(); sfx.pop(); panIn.insertAdjacentHTML('beforeend', `<span class="ck-sp">${E(need.find(n => n[1] === k)[0])}</span>`); say(k, need.find(n => n[1] === k)[2]);
+        seasoned++;
+        if (seasoned === need.length) setStage('fire', '调料放好了！点一下开火。做饭要有大人在旁边哦！', 'Now turn on the stove. Always cook with a grown-up!');
+        return true;
+      }
+    }));
+    sc.on(knob, 'click', () => {
+      if (lock || stage !== 'fire') return;
+      setStage('cooking'); kit.classList.add('ck-hot'); noise(1.5, .08, 2500, .3); say('滋滋滋……锅很烫，不要用手摸！', 'Sizzle! The pan is hot. Do not touch!');
+      barU.style.transition = 'none'; barU.style.width = '0%'; void barU.offsetWidth; barU.style.transition = 'width 3s linear'; barU.style.width = flip ? '50%' : '100%';
+      sc.after(3100, () => {
+        if (flip) { setStage('flip', '一面煎好了！用锅铲把鱼翻个面！', 'One side is done! Use the spatula to flip the fish!'); return; }
+        done();
+      });
+    });
+    function done() { cooked = true; kit.classList.remove('ck-hot'); panIn.classList.add('done'); setStage('plate', '鱼做好啦！把它拖到盘子里。', 'The fish is ready! Drag it onto the plate.'); sfx.ding(); }
+    sc.on(pan, 'pointerdown', () => { if (stage === 'cooking' || stage === 'flip') { sfx.boing(); say('烫！不要用手摸锅！', "Hot! Don't touch the pan!"); } });
+    const spat = $('.ck-spat', tools);
+    if (spat) draggable(sc, spat, {
+      onDrop(el, pt) {
+        if (stage !== 'flip' || !inside(pt, pan, 30)) return false;
+        panIn.classList.add('flipped'); restart(panIn, 'hop'); sfx.whoosh(); setStage('cooking'); say('翻好啦，再煎一会儿', 'Flipped! A little longer');
+        barU.style.transition = 'width 3s linear'; barU.style.width = '100%';
+        sc.after(3100, done);
+        return false;
+      }
+    });
+    draggable(sc, pan, {
+      onDrop(el, pt) {
+        if (stage !== 'plate' || !inside(pt, plate, 40)) return false;
+        el.style.visibility = 'hidden'; plate.classList.add('full'); plate.insertAdjacentHTML('beforeend', `<div class="ck-dish">${panIn.innerHTML}</div>`); kit.classList.remove('ck-hot');
+        sfx.win(); setStage('end');
+        finish('香喷喷的鱼做好啦！大家一起吃饭！', 'Yummy fish is ready! Dinner time!', 2800);
+        return true;
+      }
+    });
+    say('做鱼啦！先把收纳箱里的鱼拖到水池里洗干净。', "Let's cook! First drag the fish to the sink and wash it.");
+  }
   sc.hint = () => {
     if (lock) return null;
-    if (task === 'trash') return $('.aq-trash:not([data-gone])', layer);
-    if (task === 'feed') return fish.some(f => f.hungry && !f.chase) ? $('.aq-shaker', tools) : null;
+    if (task === 'trash') return $('.aq-trash:not(.decoy)', layer);
+    if (task === 'feed') return pets().some(f => f.hungry && !f.chase) ? $('.aq-shaker', tools) : null;
     if (task === 'plant') return $('.aq-plant', tools);
-    if (task === 'color') {
-      const f = fish.find(x => !x.col); if (!f) return null;
-      const need = f.want ? f.want[2] : (selCol || pal[0][2]);
-      return selCol === need ? f.el : $(`.aq-col[data-c="${need}"]`, tools);
+    if (task === 'color') { const f = pets().find(x => !x.col); if (!f) return null; return $(`.aq-col[data-c="${f.want ? f.want[2] : pal[0][2]}"]`, tools); }
+    if (task === 'fish') return $('.aq-catch', tools) || $('.aq-hook', tank);
+    if (task === 'cook' && kit) {
+      if (stage === 'wash') return $('.ck-fish.raw', kit);
+      if (stage === 'pan') return $('.ck-fish.clean', kit);
+      if (stage === 'season') return $$('.ck-ing', tools).find(e => need.some(n => n[1] === e.dataset.k));
+      if (stage === 'fire') return $('.ck-knob', kit);
+      if (stage === 'flip') return $('.ck-spat', tools);
+      if (stage === 'plate') return $('.ck-pan', kit);
     }
     return null;
   };
   sc.drop = () => {
-    if (task !== 'plant') return null;
-    const el = $('.aq-plant', tools); if (!el) return null;
-    return $$('.aq-spot:not(.full)', layer).find(s => s.dataset.k === '*' || s.dataset.k === el.dataset.k);
+    if (task === 'trash') return $('.aq-bin', tools);
+    if (task === 'feed') { const f = pets().find(x => x.hungry && !x.chase); return f && f.el; }
+    if (task === 'plant') { const el = $('.aq-plant', tools); if (!el) return null; return $$('.aq-spot:not(.full)', layer).find(s => s.dataset.k === '*' || s.dataset.k === el.dataset.k); }
+    if (task === 'color') { const f = pets().find(x => !x.col); return f && f.el; }
+    if (task === 'fish') { if ($('.aq-catch', tools)) return $('.aq-box', tools); const f = fish.find(x => x.wild && !x.caught); return f && f.el; }
+    if (task === 'cook' && kit) return { wash: $('.ck-sink', kit), pan: $('.ck-pan', kit), season: $('.ck-pan', kit), flip: $('.ck-pan', kit), plate: $('.ck-plate', kit) }[stage] || null;
+    return null;
   };
   sc.after(300, () => say('小鱼缸！今天要做：' + tasks.map(t => AQ_TASK[t][1]).join('，'), 'Aquarium! Today: ' + tasks.map(t => AQ_TASK[t][2]).join(', ')));
-  sc.after(3000, next);
+  sc.after(3200, next);
 };
 
 /* ===== v6-3: soccer & basketball — play the right way ===== */
