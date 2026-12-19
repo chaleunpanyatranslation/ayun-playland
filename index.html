@@ -1517,10 +1517,17 @@ let voices = [];
 function loadVoices() { try { voices = synth ? synth.getVoices() : []; } catch (e) { voices = []; } }
 if (synth) { loadVoices(); try { synth.addEventListener('voiceschanged', loadVoices); } catch (e) { } }
 function pickVoice(lang) {
+  if (!voices.length) loadVoices();
   const norm = v => (v.lang || '').toLowerCase().replace('_', '-');
-  const l = lang.toLowerCase();
-  const pref = lang === 'zh-CN' ? /tingting|ting-ting|lili|yu-shu|xiaoxiao/i : /samantha|nicky|ava|allison/i;
-  return voices.find(v => norm(v) === l && pref.test(v.name)) || voices.find(v => norm(v) === l) || voices.find(v => norm(v).startsWith(l.slice(0, 2)));
+  const l = lang.toLowerCase(), zh = l === 'zh-cn';
+  // Mandarin only: never a Cantonese (zh-HK) or Taiwan (zh-TW) voice for zh-CN, and prefer enhanced / premium voices
+  const ok = v => zh ? (norm(v) === 'zh-cn' || /^cmn/.test(norm(v)) || (norm(v) === 'zh' && !/hk|tw|yue|canton/i.test(v.name))) : norm(v) === l;
+  const score = v => (/premium|enhanced|增强|优化|高级|高品质|neural|natural/i.test(v.name) ? 100 : 0)
+    + ((zh ? /tingting|ting-ting|婷婷|lili|莉莉|yu-shu|xiaoxiao|晓晓|yunxi|xiaoyi|shanshan|mandarin/i : /samantha|nicky|ava|allison|zoe|evan/i).test(v.name) ? 20 : 0)
+    + (v.localService ? 5 : 0);
+  const c = voices.filter(ok).sort((a, b) => score(b) - score(a));
+  if (c.length) return c[0];
+  return zh ? null : voices.find(v => norm(v).startsWith(l.slice(0, 2)));
 }
 let capTimer = 0, sayTimer = 0;
 function caption(zh, en) {
@@ -1541,7 +1548,7 @@ function say(zh, en, opt = {}) {
   const run = () => parts.forEach(([text, lang]) => {
     const u = new SpeechSynthesisUtterance(text);
     u.lang = lang; const v = pickVoice(lang); if (v) u.voice = v;
-    u.rate = lang === 'zh-CN' ? .9 : .85; u.pitch = 1.15; u.volume = 1;
+    u.rate = lang === 'zh-CN' ? .95 : .85; u.pitch = lang === 'zh-CN' ? 1 : 1.1; u.volume = 1;
     synth.speak(u);
   });
   clearTimeout(sayTimer);
@@ -3686,7 +3693,7 @@ function speakSeq(parts) {
       synth.cancel();
       parts.forEach(([text, lang, rate = .85], i) => {
         const u = new SpeechSynthesisUtterance(text); u.lang = lang; const v = pickVoice(lang); if (v) u.voice = v;
-        u.rate = rate; u.pitch = 1.1; u.volume = 1;
+        u.rate = lang === 'zh-CN' ? Math.max(rate, .95) : rate; u.pitch = lang === 'zh-CN' ? 1 : 1.1; u.volume = 1;
         if (i === parts.length - 1) { u.onend = () => setTimeout(fin, 250); u.onerror = () => setTimeout(fin, 250); }
         synth.speak(u);
       });
