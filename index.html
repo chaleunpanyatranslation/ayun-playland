@@ -1076,6 +1076,92 @@ button:focus-visible{outline:.6vmin solid var(--sea);outline-offset:.4vmin}
 .ck-ing .emo,.ck-spat .emo{font-size:8vmin;display:block}.ck-ing b,.ck-spat b{font-size:2.6vmin;font-weight:900}
 .aq-kitchen[data-s=wash] .ck-sink,.aq-kitchen[data-s=pan] .ck-pan,.aq-kitchen[data-s=season] .ck-pan,.aq-kitchen[data-s=fire] .ck-knob,.aq-kitchen[data-s=plate] .ck-plate{animation:bsGlow 1s ease-in-out infinite}
 
+/* ===== v9: livelier ===== */
+.v6-spark{position:fixed;z-index:90;font-style:normal;font-size:4.4vmin;pointer-events:none;translate:-50% -50%;animation:v6Spark .85s cubic-bezier(.2,.7,.4,1) forwards}
+@keyframes v6Spark{0%{transform:translate(0,0) scale(.3);opacity:1}70%{opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(1.1) rotate(160deg);opacity:0}}
+@keyframes v6In{from{transform:translateY(6vmin) scale(.6);opacity:0}}
+@keyframes v6Float{50%{transform:translateY(-1vmin) rotate(1.5deg)}}
+@keyframes v6Breathe{50%{transform:scale(1.03,.97)}}
+.az-btn,.sp-opt,.bs-btn,.ck-ing,.ck-spat,.aq-col,.aq-plant,.az-next,.az-again{animation:v6In .5s cubic-bezier(.3,1.5,.5,1) backwards}
+.az-btn:nth-child(2),.sp-opt:nth-child(2),.bs-btn:nth-child(2),.ck-ing:nth-child(2),.aq-col:nth-child(2),.aq-plant:nth-child(2),.az-next{animation-delay:.08s}
+.az-btn:nth-child(3),.sp-opt:nth-child(3),.bs-btn:nth-child(3),.ck-ing:nth-child(3),.aq-col:nth-child(3),.aq-plant:nth-child(3){animation-delay:.16s}
+.az-btn:nth-child(4),.bs-btn:nth-child(4),.ck-ing:nth-child(4),.aq-col:nth-child(4),.aq-plant:nth-child(4){animation-delay:.24s}
+.az-btn:nth-child(n+5),.bs-btn:nth-child(n+5),.ck-ing:nth-child(n+5),.aq-col:nth-child(n+5){animation-delay:.32s}
+.az-btn .art,.az-btn .az-letter{animation:v6Float 2.4s ease-in-out infinite}
+.az-btn:nth-child(even) .art,.az-btn:nth-child(even) .az-letter{animation-delay:-1.2s}
+.az-big .art,.az-born .art{animation:v6Float 2s ease-in-out infinite}
+.az-egg:not(.c1):not(.c2){animation:azWobble 1.6s ease-in-out infinite}
+@keyframes azWobble{0%,100%{transform:rotate(0)}20%{transform:rotate(-5deg)}40%{transform:rotate(4deg)}55%{transform:rotate(0)}}
+.az-q,.sp-q.show{animation:v6In .45s cubic-bezier(.3,1.5,.5,1)}
+.az-en{display:inline-block;font-size:5vmin!important;font-weight:900!important;color:#2E86DE!important;letter-spacing:.04em}
+.az-en.speaking{animation:azSpeak .7s ease-in-out infinite;text-shadow:0 0 2vmin rgba(46,134,222,.45)}
+@keyframes azSpeak{50%{transform:scale(1.12);color:#F25C54}}
+.az-listen{font-style:normal;font-size:2.6vmin;font-weight:800;color:var(--ink-2);margin-top:1vmin;animation:bob 1s ease-in-out infinite}
+.az-next,.az-again{display:flex;flex-direction:column;align-items:center;background:#fff;border-radius:4vmin;padding:1.2vmin 4vmin;box-shadow:0 1vmin 0 rgba(45,48,71,.18)}
+.az-next{background:#6CC24A;color:#fff;box-shadow:0 1vmin 0 #3E8E2A;animation:v6In .5s cubic-bezier(.3,1.5,.5,1) backwards,azPulse 1.2s .5s ease-in-out infinite}
+.az-next .emo,.az-again .emo{font-size:8vmin}.az-next b,.az-again b{font-size:3.6vmin;font-weight:900}.az-next span,.az-again span{font-size:2vmin;font-weight:800;opacity:.8}
+.az-next[disabled]{opacity:.45;animation:none}
+@keyframes azPulse{50%{transform:scale(1.08)}}
+.sp-me .sp-face{animation:v6Float 1.8s ease-in-out infinite;display:inline-block}
+.sp-mate .sp-kid{animation:v6Breathe 1.6s ease-in-out infinite}.sp-mate:nth-child(2) .sp-kid{animation-delay:-.5s}.sp-mate:nth-child(3) .sp-kid{animation-delay:-1s}
+.fb-keeper .sp-face{animation:v6Float 1s ease-in-out infinite;display:inline-block}
+.bs-boy:not([class*=" p-"]) svg{animation:bsBounce .7s ease-in-out infinite}
+@keyframes bsBounce{50%{transform:translateY(-2.5%)}}
+.bs-bear{animation:bsSway 2.2s ease-in-out infinite;transform-origin:50% 100%}
+@keyframes bsSway{50%{transform:rotate(-3deg) translateY(-1vmin)}}
+.bs-pad.up{animation:v6Float 1.4s ease-in-out infinite}
+.aq-fbody svg{animation:aqSwim 1.1s ease-in-out infinite;transform-origin:60% 50%}
+@keyframes aqSwim{50%{transform:rotate(3deg) scaleY(.97)}}
+.aq-fish:nth-child(2n) .aq-fbody svg{animation-delay:-.5s}
+.aq-fish.rush .aq-fbody svg{animation-duration:.35s}
+.aq-munch{animation:aqMunch .5s ease-in-out 2}
+@keyframes aqMunch{0%,100%{transform:scaleX(var(--d,1))}30%{transform:scaleX(calc(var(--d,1) * 1.18)) scaleY(.88)}60%{transform:scaleX(calc(var(--d,1) * .92)) scaleY(1.08)}}
+.aq-mbub{position:absolute;right:0;top:20%;font-style:normal;pointer-events:none}
+.aq-mbub b{position:absolute;width:1.6vmin;height:1.6vmin;border-radius:50%;border:.35vmin solid rgba(255,255,255,.9);animation:aqMB 1.1s ease-out forwards}
+.aq-mbub b:nth-child(2){animation-delay:.15s;left:1.4vmin;width:1.1vmin;height:1.1vmin}.aq-mbub b:nth-child(3){animation-delay:.3s;left:-.8vmin}
+@keyframes aqMB{from{transform:translateY(0);opacity:1}to{transform:translateY(-7vmin);opacity:0}}
+.aq-food{width:1.7vmin;height:1.7vmin;background:var(--c,#C8702A);box-shadow:none;animation:aqWob var(--w,1.2s) ease-in-out infinite alternate;transition:opacity .5s}
+.aq-food.gone{opacity:0}
+@keyframes aqWob{from{margin-left:-1vmin}to{margin-left:1vmin}}
+.aq-sprinkle{position:absolute;translate:-50% -100%;z-index:7;pointer-events:none;animation:aqTip 1s ease-in-out forwards}.aq-sprinkle .emo{font-size:9vmin;display:block}
+@keyframes aqTip{0%{transform:rotate(0);opacity:0}15%{opacity:1}30%,60%{transform:rotate(-130deg)}40%{transform:rotate(-110deg)}50%{transform:rotate(-135deg)}100%{transform:rotate(-20deg);opacity:0}}
+.hungry .aq-hun{animation:aqHun .6s ease-in-out infinite}
+@keyframes aqHun{50%{transform:translateY(-1.2vmin) scale(1.12)}}
+.aq-trash .emo{animation:v6Float 2.6s ease-in-out infinite}
+.aq-hook .emo{animation:aqHookSw 1.6s ease-in-out infinite;transform-origin:50% 0}
+@keyframes aqHookSw{50%{transform:rotate(10deg)}}
+.aq-catch{animation:popIn .4s,aqFlop .5s .4s ease-in-out infinite}
+@keyframes aqFlop{50%{transform:rotate(-8deg) translateY(-1vmin)}}
+.ck-sink{overflow:visible}
+.ck-stream{position:absolute;left:50%;top:7vmin;width:2.4vmin;height:0;translate:-50% 0;border-radius:0 0 1vmin 1vmin;background:repeating-linear-gradient(180deg,rgba(120,200,240,.95) 0 1.4vmin,rgba(200,240,255,.95) 1.4vmin 2.8vmin);background-size:100% 2.8vmin;transition:height .3s;z-index:3;pointer-events:none}
+.running .ck-stream{height:7vmin;animation:ckFlow .35s linear infinite}
+@keyframes ckFlow{to{background-position:0 2.8vmin}}
+.ck-basin{position:relative;overflow:hidden}
+.ck-bubs{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s}
+.running .ck-bubs{opacity:1}
+.ck-bubs b{position:absolute;bottom:0;width:2vmin;height:2vmin;border-radius:50%;background:rgba(255,255,255,.85);box-shadow:inset -.3vmin -.3vmin 0 rgba(160,210,235,.8);animation:ckBub 1.2s ease-in infinite}
+.ck-bubs b:nth-child(1){left:10%}.ck-bubs b:nth-child(2){left:28%;animation-delay:.3s;width:1.4vmin;height:1.4vmin}.ck-bubs b:nth-child(3){left:46%;animation-delay:.6s}.ck-bubs b:nth-child(4){left:62%;animation-delay:.15s;width:2.6vmin;height:2.6vmin}.ck-bubs b:nth-child(5){left:78%;animation-delay:.45s}.ck-bubs b:nth-child(6){left:88%;animation-delay:.8s;width:1.2vmin;height:1.2vmin}
+@keyframes ckBub{0%{transform:translateY(0) scale(.5);opacity:0}20%{opacity:1}100%{transform:translateY(-11vmin) scale(1.2);opacity:0}}
+.ck-fish.washing{animation:ckScrub .3s ease-in-out infinite;z-index:1}
+@keyframes ckScrub{0%,100%{transform:rotate(-8deg) translateX(-.6vmin)}50%{transform:rotate(8deg) translateX(.6vmin)}}
+.ck-fish.clean svg{filter:brightness(1.15) drop-shadow(0 0 1vmin rgba(255,255,255,.9))}
+.running .ck-basin{background:linear-gradient(#D6F1FF,#9FD6F2)}
+.ck-sink>.emo{position:relative;z-index:4}
+.ck-stream{top:6.5vmin;width:3.2vmin;box-shadow:0 0 1.2vmin rgba(120,200,240,.8)}
+.running .ck-stream{height:6vmin}
+.ck-basin{min-height:13vmin}
+.ck-bubs b{width:2.8vmin;height:2.8vmin;background:rgba(255,255,255,.95);border:.3vmin solid #8CCBEA}
+.running .ck-basin::after{content:'💦';position:absolute;right:4%;top:0;font-size:5vmin;animation:bob .5s infinite}
+.running .ck-basin::before{content:'💧';position:absolute;left:6%;top:4%;font-size:4vmin;animation:bob .6s infinite reverse;z-index:3}
+.ck-tap{display:block;position:relative;margin:0 auto;width:4vmin;height:9vmin;background:linear-gradient(90deg,#9AA7B3,#E6ECF1 45%,#8D99A6);border-radius:1vmin 1vmin 0 0;z-index:4}
+.ck-tap u{position:absolute;left:0;top:0;width:12vmin;height:3.4vmin;background:linear-gradient(#E6ECF1,#8D99A6);border-radius:1.6vmin;translate:-30% 0}
+.ck-tap::after{content:'';position:absolute;left:50%;top:-2.6vmin;width:7vmin;height:2.4vmin;translate:-50% 0;background:#F25C54;border-radius:1.2vmin}
+.running .ck-tap::after{animation:ckKnob .6s ease-in-out}
+@keyframes ckKnob{to{transform:rotate(90deg)}}
+.ck-stream{top:12vmin;left:calc(50% + 4.4vmin)}
+.ck-tap u::after{content:'';position:absolute;right:0;top:1.6vmin;width:3.4vmin;height:4vmin;background:linear-gradient(90deg,#9AA7B3,#E6ECF1,#8D99A6);border-radius:0 0 1vmin 1vmin}
+.ck-stream{top:5.4vmin;left:calc(50% + 4.7vmin);width:2.6vmin}.running .ck-stream{height:8vmin}
+
 </style>
 </head><body>
 <div id="app"></div>
@@ -3589,6 +3675,34 @@ AZ.forEach(d => reg('z', d.l, d.l + ' ' + d.zh, d.l + ' ' + d.en, d.art));
 const AZ_C = ['#F25C54', '#FF8C42', '#E0A800', '#4CAF50', '#1FA99A', '#2E86DE', '#7356C0', '#E05BA8'];
 const azLetter = (d, cls = '') => `<b class="az-letter ${cls}" style="--c:${AZ_C[AZ.indexOf(d) % 8]}">${d.l}<small>${d.l.toLowerCase()}</small></b>`;
 const hardL = sc => Math.round(lvl(sc) * 1.25) + 12; // v6 games start harder
+/* speak a sequence and resolve when finished (fallback timer if speech never reports back) */
+function speakSeq(parts) {
+  return new Promise(res => {
+    let done = false; const fin = () => { if (!done) { done = true; res(); } };
+    const est = parts.reduce((t, [x, lang, r = 1]) => t + x.length * (lang === 'zh-CN' ? 300 : 120) / r + 500, 600);
+    setTimeout(fin, est + 1500);
+    if (!synth) { setTimeout(fin, Math.min(est, 2500)); return; }
+    try {
+      synth.cancel();
+      parts.forEach(([text, lang, rate = .85], i) => {
+        const u = new SpeechSynthesisUtterance(text); u.lang = lang; const v = pickVoice(lang); if (v) u.voice = v;
+        u.rate = rate; u.pitch = 1.1; u.volume = 1;
+        if (i === parts.length - 1) { u.onend = () => setTimeout(fin, 250); u.onerror = () => setTimeout(fin, 250); }
+        synth.speak(u);
+      });
+    } catch (e) { setTimeout(fin, 1500); }
+  });
+}
+function v6Burst(el, n = 10) {
+  if (!el || !el.getBoundingClientRect) return;
+  const r = el.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+  for (let i = 0; i < n; i++) {
+    const a = i / n * Math.PI * 2 + Math.random() * .4, d = 60 + Math.random() * 70;
+    const p = document.createElement('i'); p.className = 'v6-spark'; p.textContent = ['✨', '⭐', '💫', '🌟'][i % 4];
+    p.style.cssText = `left:${cx}px;top:${cy}px;--dx:${Math.cos(a) * d}px;--dy:${Math.sin(a) * d}px`;
+    document.body.appendChild(p); setTimeout(() => p.remove(), 900);
+  }
+}
 const azSay = d => say(`${d.l}，${d.zh}`, `${d.l} is for ${d.en}`);
 
 /* shared helpers for v6 games */
@@ -3658,9 +3772,7 @@ SCENES.dinoabc = sc => {
     if (t >= 3) {
       lock = true; const d = want;
       sc.after(250, () => {
-        main.innerHTML = `<div class="az-born">${d.art()}${azLetter(d)}</div><div class="az-name"><b>${d.zh}</b><span>${d.en}</span></div>`;
-        sfx.roar(); azSay(d); dots[ri].classList.add('on');
-        sc.after(3400, next);
+        sfx.roar(); dots[ri].classList.add('on'); teach(d);
       });
     }
   });
@@ -3679,13 +3791,34 @@ SCENES.dinoabc = sc => {
       if (k) { k.innerHTML = azLetter(d, 'sm'); k.classList.add('on'); }
       b.dataset.done = 1; b.classList.add('az-used'); seqLeft.shift(); say(d.l, d.l);
       if (seqLeft.length) { want = seqLeft[0]; return; }
-      lock = true; dots[ri].classList.add('on'); sfx.ding(); sc.after(700, () => say('排好啦！', 'In order!')); sc.after(2200, next); return;
+      lock = true; dots[ri].classList.add('on'); sfx.ding(); v6Burst(main.firstChild, 14);
+      $$('.az-train i', main).forEach((k, i) => setTimeout(() => restart(k, 'hop'), i * 500));
+      caption('排好啦！一起读一读', 'In order! Read along');
+      speakSeq([['排好啦！', 'zh-CN', .9], [run.map(x => x.l).join(', '), 'en-US', .7]]).then(() => { if (!sc.dead) showNext(null); });
+      return;
     }
-    lock = true; b.classList.add('az-ok'); dots[ri].classList.add('on'); sfx.ding();
-    if (type === 'letter') main.firstChild.insertAdjacentHTML('beforeend', azLetter(d, 'tag'));
-    sc.after(300, () => azSay(d)); sc.after(2400, next);
+    lock = true; b.classList.add('az-ok'); dots[ri].classList.add('on'); sfx.ding(); v6Burst(b);
+    sc.after(700, () => teach(d));
   });
+  /* show the dinosaur with its English name, read it fully, only then allow "next" */
+  function teach(d) {
+    lock = true; chEl.innerHTML = ''; chEl.className = 'az-ch';
+    main.innerHTML = `<div class="az-born">${d.art()}${azLetter(d)}</div><div class="az-name"><b>${d.zh}</b><span class="az-en">${d.en}</span><i class="az-listen">${E('👂')} 听英语 Listen</i></div>`;
+    const en = $('.az-en', main); en.classList.add('speaking');
+    caption(`${d.l}，${d.zh}`, `${d.l} is for ${d.en}`);
+    return speakSeq([[`${d.l}，${d.zh}`, 'zh-CN', .9], [`${d.l}. ${d.l} is for ${d.en}.`, 'en-US', .8], [d.en, 'en-US', .65]])
+      .then(() => { if (sc.dead) return; en.classList.remove('speaking'); const li = $('.az-listen', main); if (li) li.remove(); showNext(d); });
+  }
+  function showNext(d) {
+    chEl.className = 'az-ch';
+    chEl.innerHTML = `${d ? `<button class="az-again">${E('🔊')}<b>再听一遍</b><span>Again</span></button>` : ''}<button class="az-next">${E('👉')}<b>下一个</b><span>Next</span></button>`;
+    const nx = $('.az-next', chEl), ag = $('.az-again', chEl);
+    sc.on(nx, 'click', () => { if (nx.dataset.go) return; nx.dataset.go = 1; sfx.pop(); next(); });
+    if (ag) sc.on(ag, 'click', () => { if (ag.dataset.busy) return; ag.dataset.busy = 1; nx.disabled = true; const en = $('.az-en', main); if (en) en.classList.add('speaking');
+      speakSeq([[`${d.l} is for ${d.en}.`, 'en-US', .75], [d.en, 'en-US', .6]]).then(() => { delete ag.dataset.busy; nx.disabled = false; if (en) en.classList.remove('speaking'); }); });
+  }
   sc.hint = () => {
+    const nx = $('.az-next:not([disabled])', chEl); if (nx && !nx.dataset.go) return nx;
     if (lock) return null;
     if (plan[ri] && plan[ri][0] === 'meet') return $('.az-egg', sc.el);
     return want ? $(`.az-btn[data-l="${want.l}"]:not([data-done])`, chEl) : null;
@@ -3754,7 +3887,7 @@ SCENES.aquarium = sc => {
       f.el.style.left = f.x + '%'; f.el.style.top = f.y + '%'; f.el.style.setProperty('--d', f.dir || 1);
       if (tgt && d < 3) { f.chase.remove(); f.chase = null; eat(f); }
     });
-    food.forEach(p => { if (!p.isConnected) return; p._y = Math.min(p._y + 6 * dt, 66); p.style.top = p._y + '%'; });
+    food.forEach(p => { if (!p.isConnected) return; if (p._y < 66) { p._y = Math.min(p._y + (p._vy || 6) * dt, 66); p.style.top = p._y + '%'; } else if (!p._land) { p._land = 1; setTimeout(() => { if (!fish.some(y => y.chase === p)) { p.classList.add('gone'); setTimeout(() => p.remove(), 600); } }, 2500); } });
     food = food.filter(p => p.isConnected);
   });
   const tankPct = pt => { const r = tank.getBoundingClientRect(); return { x: (pt.x - r.left) / r.width * 100, y: (pt.y - r.top) / r.height * 100 }; };
@@ -3789,7 +3922,7 @@ SCENES.aquarium = sc => {
         onDrop(el, pt) {
           if (lock || !inside(pt, bin, 40)) return false;
           if (el.classList.contains('decoy')) { sfx.boing(); say('这是鱼缸的装饰，不是垃圾，放回去！', "That's a decoration, not trash!"); return false; }
-          el.remove(); sfx.pop(); restart(bin, 'hop'); say(el._t[1], el._t[2]);
+          el.remove(); sfx.pop(); restart(bin, 'hop'); v6Burst(bin, 6); say(el._t[1], el._t[2]);
           trashLeft--; murk.style.opacity = .55 * trashLeft / nTrash;
           if (!trashLeft) finish('垃圾清理干净啦！', 'All the trash is gone!');
           return true;
@@ -3810,17 +3943,32 @@ SCENES.aquarium = sc => {
         if (lock || !inside(pt, tank)) return false;
         const p0 = tankPct(pt), f = pets().filter(x => x.hungry && !x.chase).sort((a, b) => Math.hypot(a.x - p0.x, a.y - p0.y) - Math.hypot(b.x - p0.x, b.y - p0.y))[0];
         if (!f) { if (!fedLeft && fullWarn++ < 2) say('小鱼吃饱了，喂太多水会变脏哦！', "They're full! Too much food makes the water dirty."); return false; }
-        tone(900, .05, 'triangle', .1); tone(1200, .05, 'triangle', .08, .06);
-        const p = h(`<i class="aq-food"></i>`); p._x = clamp(p0.x, 4, 96); p._y = clamp(p0.y, 4, 66); p.style.left = p._x + '%'; p.style.top = p._y + '%';
-        layer.appendChild(p); food.push(p); f.chase = p;
+        sprinkle(p0, f);
         return false;
       }
     });
     say(nHungry > 1 ? `有${zhN(nHungry)}条小鱼饿了。把鱼食拖到饿的小鱼旁边！` : '小鱼饿了，把鱼食拖到它旁边！', 'Drag the food over a hungry fish!');
   }
+  /* tip the jar: a shower of pellets drifts down and the hungry fish rush over */
+  function sprinkle(p0, f) {
+    const sj = h(`<div class="aq-sprinkle" style="left:${p0.x}%;top:${clamp(p0.y - 8, 2, 60)}%">${E('🫙')}</div>`); layer.appendChild(sj); setTimeout(() => sj.remove(), 1100);
+    [0, 1, 2, 3, 4].forEach(i => tone(1300 + i * 140, .05, 'triangle', .035, i * .07));
+    const ps = Array.from({ length: 5 }, (_, i) => {
+      const p = h(`<i class="aq-food" style="--w:${rand(.8, 1.6)}s;--c:${pick(['#C8702A', '#E0893A', '#A8561E'])}"></i>`);
+      p._x = clamp(p0.x + rand(-6, 6), 4, 96); p._y = clamp(p0.y - 6 + rand(-2, 2), 3, 60); p._vy = rand(3, 5.5); p._t = i * 90;
+      p.style.left = p._x + '%'; p.style.top = p._y + '%'; p.style.animationDelay = (i * .08) + 's';
+      layer.appendChild(p); food.push(p); return p;
+    });
+    const near = (x, list) => list.slice().sort((a, b) => Math.hypot(a._x - x.x, a._y - x.y) - Math.hypot(b._x - x.x, b._y - x.y))[0];
+    f.chase = near(f, ps); f.el.classList.add('rush');
+    pets().filter(x => x.hungry && !x.chase && Math.hypot(x.x - p0.x, x.y - p0.y) < 28).forEach(x => { const free = ps.filter(p => !fish.some(y => y.chase === p)); if (free.length) { x.chase = near(x, free); x.el.classList.add('rush'); } });
+  }
   function eat(f) {
-    sfx.chomp(); f.hungry = false; f.el.classList.remove('hungry'); restart(f.el, 'hop');
-    f.el.insertAdjacentHTML('beforeend', '<i class="aq-heart">💖</i>'); sc.after(1200, () => { const h2 = $('.aq-heart', f.el); if (h2) h2.remove(); });
+    sfx.chomp(); f.hungry = false; f.el.classList.remove('hungry', 'rush');
+    const b = $('.aq-fbody', f.el); restart(b, 'aq-munch');
+    f.el.insertAdjacentHTML('beforeend', '<i class="aq-heart">💖</i><i class="aq-mbub"><b></b><b></b><b></b></i>');
+    sc.after(1300, () => { $$('.aq-heart,.aq-mbub', f.el).forEach(x => x.remove()); });
+    v6Burst(f.el, 6); if (Math.random() < .6) say(pick(['啊呜！好吃！', '真香！', '谢谢你！']), pick(['Yum!', 'Tasty!', 'Thank you!']));
     fedLeft--;
     if (!fedLeft) finish('小鱼都吃饱啦！', 'All the fish are full!', 2200);
   }
@@ -3838,7 +3986,7 @@ SCENES.aquarium = sc => {
         const sp = $$('.aq-spot:not(.full)', layer).find(s => inside(pt, s, 30));
         if (!sp) return false;
         if (sp.dataset.k !== '*' && sp.dataset.k !== el.dataset.k) { sfx.boing(); say(`这里要种${sp.dataset.k}`, 'Find the matching plant'); return false; }
-        sp.classList.add('full'); sp.innerHTML = `<span class="aq-grown">${el.innerHTML}</span>`; el.remove(); sfx.pop(); say(el.dataset.k, AQ_PLANT.find(k => k[1] === el.dataset.k)[2]);
+        sp.classList.add('full'); sp.innerHTML = `<span class="aq-grown">${el.innerHTML}</span>`; el.remove(); sfx.pop(); v6Burst(sp, 8); say(el.dataset.k, AQ_PLANT.find(k => k[1] === el.dataset.k)[2]);
         if (!--plantLeft) finish('水草种好啦，小鱼有家啦！', 'The plants are in. The fish have a home!');
         return true;
       }
@@ -3857,7 +4005,7 @@ SCENES.aquarium = sc => {
         const c = el.dataset.c, p = AQ_COL.find(x => x[2] === c);
         if (f.col) { restart(f.el, 'hop'); say('这条已经涂好啦', 'This one is done'); return false; }
         if (f.want && f.want[2] !== c) { sfx.boing(); restart(f.el, 'shake'); say(`这条小鱼想要${f.want[0]}`, `This fish wants ${f.want[1]}`); return false; }
-        f.col = c; $('.aq-fbody', f.el).innerHTML = fishSVG(c, f.shape); f.el.classList.remove('wants'); sfx.twinkle(); restart(f.el, 'hop');
+        f.col = c; $('.aq-fbody', f.el).innerHTML = fishSVG(c, f.shape); f.el.classList.remove('wants'); sfx.twinkle(); restart(f.el, 'hop'); v6Burst(f.el, 8);
         say(`${p[0]}的小鱼！`, `A ${p[1]} fish!`);
         if (pets().every(x => x.col)) finish('小鱼都变漂亮啦！', 'Such colorful fish!');
         return false;
@@ -3888,7 +4036,7 @@ SCENES.aquarium = sc => {
         draggable(sc, c, {
           onDrop(el2, pt2) {
             if (!inside(pt2, box, 40)) return false;
-            el2.remove(); sfx.pop(); restart(box, 'hop'); caughtLeft--;
+            el2.remove(); sfx.pop(); restart(box, 'hop'); v6Burst(box, 8); caughtLeft--;
             box.dataset.n = nCatch - caughtLeft;
             if (!caughtLeft) { const hk = $('.aq-hook', tank); if (hk) hk.remove(); finish('鱼都放进收纳箱啦！', 'All the fish are in the box!'); }
             else say(`还要钓${zhN(caughtLeft)}条`, `${EN20[caughtLeft]} more to catch`);
@@ -3908,7 +4056,7 @@ SCENES.aquarium = sc => {
     tank.insertAdjacentHTML('beforeend', `<div class="aq-kitchen">
       <div class="ck-recipe"><b>菜谱</b><div>${E('🐟')}${need.map(n => E(n[0])).join('')}</div></div>
       <div class="ck-box">${E('📦')}<b>收纳箱</b><div class="ck-fishes">${Array.from({ length: nCatch }, () => `<div class="ck-fish raw">${fishSVG('#8E9AA6', 1)}</div>`).join('')}</div></div>
-      <div class="ck-sink">${E('🚰')}<i class="ck-basin"></i><b>水池</b></div>
+      <div class="ck-sink"><i class="ck-tap"><u></u></i><i class="ck-stream"></i><i class="ck-basin"><i class="ck-bubs"><b></b><b></b><b></b><b></b><b></b><b></b></i></i><b>水池</b></div>
       <div class="ck-stove"><div class="ck-pan"><i class="ck-in"></i></div><i class="ck-fire"></i><button class="ck-knob">${E('🔥')}<b>开火</b></button><i class="ck-bar"><u></u></i></div>
       <div class="ck-plate">${E('🍽️')}<b>盘子</b></div></div>`);
     kit = $('.aq-kitchen', tank);
@@ -3923,12 +4071,20 @@ SCENES.aquarium = sc => {
         if (el.classList.contains('raw')) {
           if (inside(pt, pan, 30)) { say('先洗干净，再下锅！', 'Wash it first!'); sfx.boing(); return false; }
           if (!inside(pt, sinkEl, 30)) return false;
-          el.classList.remove('raw'); el.classList.add('clean'); el.style.transform = ''; $('.ck-basin', sinkEl).appendChild(el); sfx.splash(); restart(sinkEl, 'hop');
-          washed++; say('洗干净啦！', 'All clean!');
-          if (washed === nCatch) setStage('pan', '把洗好的鱼拖到锅里！', 'Drag the clean fish into the pan!');
+          el.classList.remove('raw'); el.classList.add('washing'); el.style.transform = ''; $('.ck-basin', sinkEl).appendChild(el);
+          sinkEl.classList.add('running'); sinkEl._n = (sinkEl._n || 0) + 1;
+          noise(1.9, .03, 650, .4); [0, .35, .7, 1.05, 1.4].forEach(t => tone(rand(700, 1100), .06, 'sine', .025, t));
+          say('哗啦啦，洗一洗，搓一搓！', 'Splish splash, scrub scrub!');
+          sc.after(2000, () => {
+            el.classList.remove('washing'); el.classList.add('clean'); v6Burst(el, 6); sfx.twinkle();
+            if (!--sinkEl._n) sinkEl.classList.remove('running');
+            washed++;
+            if (washed === nCatch) setStage('pan', '鱼洗得亮晶晶！把它拖到锅里。', 'Squeaky clean! Drag the fish into the pan.');
+            else say('洗干净啦！', 'All clean!');
+          });
           return true;
         }
-        if (!inside(pt, pan, 30)) return false;
+        if (el.classList.contains('washing') || !inside(pt, pan, 30)) return false;
         el.classList.remove('clean'); el.classList.add('cooking'); el.style.transform = ''; panIn.appendChild(el); sfx.pop(); inPan++;
         if (inPan === nCatch) setStage('season', `看看菜谱，把${need.map(n => n[1]).join('、')}拖到锅里！`, 'Check the recipe and add the seasonings!');
         return true;
@@ -3971,7 +4127,7 @@ SCENES.aquarium = sc => {
       onDrop(el, pt) {
         if (stage !== 'plate' || !inside(pt, plate, 40)) return false;
         el.style.visibility = 'hidden'; plate.classList.add('full'); plate.insertAdjacentHTML('beforeend', `<div class="ck-dish">${panIn.innerHTML}</div>`); kit.classList.remove('ck-hot');
-        sfx.win(); setStage('end');
+        sfx.win(); v6Burst(plate, 16); setStage('end');
         finish('香喷喷的鱼做好啦！大家一起吃饭！', 'Yummy fish is ready! Dinner time!', 2800);
         return true;
       }
@@ -4061,7 +4217,7 @@ function sportGame(sc, cfg) {
   const api = {
     L, O, stage, opts, q, lock: v => { lock = v; },
     win(zh, en) {
-      if (wonAt === ri) return; wonAt = ri; lock = true; dots[ri].classList.add('on'); sfx.ding(); if (zh) say(zh, en);
+      if (wonAt === ri) return; wonAt = ri; lock = true; v6Burst($('.sp-me', stage) || qEl, 12); dots[ri].classList.add('on'); sfx.ding(); if (zh) say(zh, en);
       sc.after(2300, next);
     }
   };
@@ -4289,7 +4445,7 @@ SCENES.boxskill = sc => {
     });
   }
   function scoreUp(zh, en) {
-    score++; cnt.textContent = score; restart(cnt, 'hop'); sfx.ding(); say(zh, en);
+    score++; cnt.textContent = score; restart(cnt, 'hop'); sfx.ding(); say(zh, en); v6Burst(boy, 10);
     sc.after(1500, () => { coach.className = 'bs-coach'; sc.after(400, next); });
   }
   $$('.bs-btn', sc.el).forEach(b => sc.on(b, 'click', () => {
