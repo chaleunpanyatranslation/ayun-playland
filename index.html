@@ -1161,6 +1161,16 @@ button:focus-visible{outline:.6vmin solid var(--sea);outline-offset:.4vmin}
 .ck-stream{top:12vmin;left:calc(50% + 4.4vmin)}
 .ck-tap u::after{content:'';position:absolute;right:0;top:1.6vmin;width:3.4vmin;height:4vmin;background:linear-gradient(90deg,#9AA7B3,#E6ECF1,#8D99A6);border-radius:0 0 1vmin 1vmin}
 .ck-stream{top:5.4vmin;left:calc(50% + 4.7vmin);width:2.6vmin}.running .ck-stream{height:8vmin}
+/* language picker */
+.lang-pick{position:absolute;inset:0;z-index:60;background:rgba(45,48,71,.45);display:grid;place-items:center;animation:popIn .3s}
+.lp-box{background:#fff;border-radius:6vmin;padding:4vmin 5vmin;box-shadow:0 2vmin 0 rgba(0,0,0,.15);text-align:center;max-width:94vw}
+.lp-box h2{margin:0 0 3vmin;display:flex;flex-direction:column}.lp-box h2 b{font-size:5.4vmin;font-weight:900}.lp-box h2 span{font-size:2.6vmin;font-weight:800;color:var(--ink-2)}
+.lp-row{display:flex;gap:3vmin;justify-content:center;flex-wrap:wrap}
+.lp-btn{width:26vmin;padding:2.4vmin 1vmin;border-radius:5vmin;background:#F4F7FB;display:flex;flex-direction:column;align-items:center;box-shadow:0 1.2vmin 0 rgba(45,48,71,.15);animation:v6In .5s cubic-bezier(.3,1.5,.5,1) backwards}
+.lp-btn:nth-child(2){animation-delay:.1s}.lp-btn:nth-child(3){animation-delay:.2s}
+.lp-btn i{font-style:normal}.lp-btn .emo{font-size:14vmin}.lp-btn b{font-size:5vmin;font-weight:900;margin-top:1vmin}.lp-btn span{font-size:2.4vmin;font-weight:800;color:var(--ink-2)}
+.lp-btn.cur{background:#E8F9DC;box-shadow:0 0 0 1vmin #6CC24A,0 1.2vmin 0 rgba(45,48,71,.15)}
+.lp-btn.soon{opacity:.55;filter:grayscale(.5)}
 
 </style>
 </head><body>
@@ -3689,6 +3699,7 @@ function speakSeq(parts) {
     const est = parts.reduce((t, [x, lang, r = 1]) => t + x.length * (lang === 'zh-CN' ? 300 : 120) / r + 500, 600);
     setTimeout(fin, est + 1500);
     if (!synth) { setTimeout(fin, Math.min(est, 2500)); return; }
+    if (settings.voice === 'en') parts = parts.filter(p => p[1] !== 'zh-CN');
     try {
       synth.cancel();
       parts.forEach(([text, lang, rate = .85], i) => {
@@ -4080,7 +4091,7 @@ SCENES.aquarium = sc => {
           if (!inside(pt, sinkEl, 30)) return false;
           el.classList.remove('raw'); el.classList.add('washing'); el.style.transform = ''; $('.ck-basin', sinkEl).appendChild(el);
           sinkEl.classList.add('running'); sinkEl._n = (sinkEl._n || 0) + 1;
-          noise(1.9, .03, 650, .4); [0, .35, .7, 1.05, 1.4].forEach(t => tone(rand(700, 1100), .06, 'sine', .025, t));
+          SND.splashIn(); SND.water(sc, 2000);
           say('哗啦啦，洗一洗，搓一搓！', 'Splish splash, scrub scrub!');
           sc.after(2000, () => {
             el.classList.remove('washing'); el.classList.add('clean'); v6Burst(el, 6); sfx.twinkle();
@@ -4092,7 +4103,7 @@ SCENES.aquarium = sc => {
           return true;
         }
         if (el.classList.contains('washing') || !inside(pt, pan, 30)) return false;
-        el.classList.remove('clean'); el.classList.add('cooking'); el.style.transform = ''; panIn.appendChild(el); sfx.pop(); inPan++;
+        el.classList.remove('clean'); el.classList.add('cooking'); el.style.transform = ''; panIn.appendChild(el); SND.panClank(); inPan++;
         if (inPan === nCatch) setStage('season', `看看菜谱，把${need.map(n => n[1]).join('、')}拖到锅里！`, 'Check the recipe and add the seasonings!');
         return true;
       }
@@ -4103,7 +4114,7 @@ SCENES.aquarium = sc => {
         const k = el.dataset.k;
         if (stage !== 'season') { say(stage === 'wash' || stage === 'pan' ? '先把鱼放进锅里' : '调料已经放好啦', stage === 'wash' || stage === 'pan' ? 'Fish first!' : 'Seasoning is done'); return false; }
         if (!need.some(n => n[1] === k)) { sfx.boing(); say(`${k}不能放进锅里！看看菜谱。`, `No ${(AQ_BAD.find(b => b[1] === k) || AQ_ING.find(b => b[1] === k))[2]} in the pan! Check the recipe.`); return false; }
-        el.remove(); sfx.pop(); panIn.insertAdjacentHTML('beforeend', `<span class="ck-sp">${E(need.find(n => n[1] === k)[0])}</span>`); say(k, need.find(n => n[1] === k)[2]);
+        el.remove(); SND.plop(); panIn.insertAdjacentHTML('beforeend', `<span class="ck-sp">${E(need.find(n => n[1] === k)[0])}</span>`); say(k, need.find(n => n[1] === k)[2]);
         seasoned++;
         if (seasoned === need.length) setStage('fire', '调料放好了！点一下开火。做饭要有大人在旁边哦！', 'Now turn on the stove. Always cook with a grown-up!');
         return true;
@@ -4111,20 +4122,21 @@ SCENES.aquarium = sc => {
     }));
     sc.on(knob, 'click', () => {
       if (lock || stage !== 'fire') return;
-      setStage('cooking'); kit.classList.add('ck-hot'); noise(1.5, .08, 2500, .3); say('滋滋滋……锅很烫，不要用手摸！', 'Sizzle! The pan is hot. Do not touch!');
+      setStage('cooking'); flame = SND.ignite(sc); sc.after(500, () => { if (kit.classList.contains('ck-hot')) fry = SND.sizzle(sc); }); kit.classList.add('ck-hot'); say('滋滋滋……锅很烫，不要用手摸！', 'Sizzle! The pan is hot. Do not touch!');
       barU.style.transition = 'none'; barU.style.width = '0%'; void barU.offsetWidth; barU.style.transition = 'width 3s linear'; barU.style.width = flip ? '50%' : '100%';
       sc.after(3100, () => {
         if (flip) { setStage('flip', '一面煎好了！用锅铲把鱼翻个面！', 'One side is done! Use the spatula to flip the fish!'); return; }
         done();
       });
     });
-    function done() { cooked = true; kit.classList.remove('ck-hot'); panIn.classList.add('done'); setStage('plate', '鱼做好啦！把它拖到盘子里。', 'The fish is ready! Drag it onto the plate.'); sfx.ding(); }
+    let flame = null, fry = null;
+    function done() { cooked = true; kit.classList.remove('ck-hot'); if (flame) flame.stop(.8); if (fry) fry.stop(); panIn.classList.add('done'); setStage('plate', '鱼做好啦！把它拖到盘子里。', 'The fish is ready! Drag it onto the plate.'); sfx.ding(); }
     sc.on(pan, 'pointerdown', () => { if (stage === 'cooking' || stage === 'flip') { sfx.boing(); say('烫！不要用手摸锅！', "Hot! Don't touch the pan!"); } });
     const spat = $('.ck-spat', tools);
     if (spat) draggable(sc, spat, {
       onDrop(el, pt) {
         if (stage !== 'flip' || !inside(pt, pan, 30)) return false;
-        panIn.classList.add('flipped'); restart(panIn, 'hop'); sfx.whoosh(); setStage('cooking'); say('翻好啦，再煎一会儿', 'Flipped! A little longer');
+        panIn.classList.add('flipped'); restart(panIn, 'hop'); SND.whoosh(); if (fry) fry.burst(); setStage('cooking'); say('翻好啦，再煎一会儿', 'Flipped! A little longer');
         barU.style.transition = 'width 3s linear'; barU.style.width = '100%';
         sc.after(3100, done);
         return false;
@@ -4134,7 +4146,7 @@ SCENES.aquarium = sc => {
       onDrop(el, pt) {
         if (stage !== 'plate' || !inside(pt, plate, 40)) return false;
         el.style.visibility = 'hidden'; plate.classList.add('full'); plate.insertAdjacentHTML('beforeend', `<div class="ck-dish">${panIn.innerHTML}</div>`); kit.classList.remove('ck-hot');
-        sfx.win(); v6Burst(plate, 16); setStage('end');
+        SND.plateClink(); sfx.win(); v6Burst(plate, 16); setStage('end');
         finish('香喷喷的鱼做好啦！大家一起吃饭！', 'Yummy fish is ready! Dinner time!', 2800);
         return true;
       }
@@ -4500,6 +4512,86 @@ Object.assign(MX_GRP, { dinoabc: 'z', aquarium: 'q', soccer: 'p', basket: 'p', b
 (() => { // "new" ribbon on the home tiles of the v6 games
   const home0 = SCENES.home;
   SCENES.home = sc => { home0(sc); GAMES.forEach(g => { if (!g.nw) return; const t = $(`.tile[data-id="${g.id}"]`, sc.el); if (t && !(LVP[g.id] > 0)) t.insertAdjacentHTML('beforeend', '<i class="v6-new">新</i>'); }); };
+})();
+/* ===== v11: choose the game language before playing ===== */
+(() => {
+  const start0 = SCENES.start;
+  SCENES.start = sc => {
+    start0(sc);
+    const play = $('.play', sc.el), np = play.cloneNode(true); play.replaceWith(np);
+    sc.on(np, 'click', () => {
+      unlockAudio(); sfx.pop();
+      const cur = settings.voice === 'en' ? 'en' : settings.voice === 'zh' ? 'zh' : '';
+      sc.el.insertAdjacentHTML('beforeend', `<div class="lang-pick"><div class="lp-box"><h2><b>选择游戏语言</b><span>Choose a language · ເລືອກພາສາ</span></h2>
+        <div class="lp-row">
+          <button class="lp-btn${cur === 'zh' ? ' cur' : ''}" data-v="zh"><i>${E('🇨🇳')}</i><b>中文</b><span>Chinese</span></button>
+          <button class="lp-btn${cur === 'en' ? ' cur' : ''}" data-v="en"><i>${E('🇬🇧')}</i><b>English</b><span>英语</span></button>
+          <button class="lp-btn soon" data-v="lo"><i>${E('🇱🇦')}</i><b>ລາວ</b><span>老挝语 · 准备中</span></button>
+        </div></div></div>`);
+      const box = $('.lang-pick', sc.el);
+      $$('.lp-btn', box).forEach(b => sc.on(b, 'click', () => {
+        const v = b.dataset.v;
+        if (v === 'lo') { sfx.boing(); restart(b, 'shake'); caption('老挝语语音还在准备中', 'Lao voice is coming soon'); return; }
+        settings.voice = v; saveSettings(); sfx.win(); v6Burst(b, 12);
+        setTimeout(() => {
+          go('home');
+          setTimeout(() => say('欢迎来到阿赟乐园！', "Welcome to Ayun's Playland!"), 250);
+        }, 450);
+      }));
+      sc.hint = () => $('.lp-btn.cur', box) || $('.lp-btn', box);
+    });
+    sc.hint = () => $('.lang-pick .lp-btn', sc.el) || $('.play', sc.el);
+  };
+})();
+
+/* ===== v11: realistic kitchen / water sounds (all synthesised, offline) ===== */
+const SND = (() => {
+  let buf = null;
+  const A = () => { const a = ac(); if (!a || !settings.sfx) return null; if (!buf) { buf = a.createBuffer(1, a.sampleRate * 2, a.sampleRate); const d = buf.getChannelData(0); let b = 0; for (let i = 0; i < d.length; i++) { const w = Math.random() * 2 - 1; b = .97 * b + .03 * w; d[i] = w * .6 + b * 2.2; } } return a; };
+  const live = new Set();
+  function loop({ type = 'bandpass', freq = 1000, q = 1, vol = .05, fade = .25, wobble = 0, wobRate = 3 } = {}) {
+    const a = A(); if (!a) return { stop() { }, gain: null };
+    const s = a.createBufferSource(), f = a.createBiquadFilter(), g = a.createGain();
+    s.buffer = buf; s.loop = true; f.type = type; f.frequency.value = freq; f.Q.value = q;
+    g.gain.setValueAtTime(.0001, a.currentTime); g.gain.exponentialRampToValueAtTime(vol, a.currentTime + fade);
+    s.connect(f).connect(g).connect(a.destination); s.start(0, Math.random());
+    let lfo = null;
+    if (wobble) { lfo = a.createOscillator(); const lg = a.createGain(); lfo.frequency.value = wobRate; lg.gain.value = freq * wobble; lfo.connect(lg).connect(f.frequency); lfo.start(); }
+    const h = { gain: g, filter: f, stop(t = .35) { if (h.dead) return; h.dead = true; live.delete(h); try { g.gain.cancelScheduledValues(a.currentTime); g.gain.setValueAtTime(Math.max(g.gain.value, .0001), a.currentTime); g.gain.exponentialRampToValueAtTime(.0001, a.currentTime + t); s.stop(a.currentTime + t + .05); if (lfo) lfo.stop(a.currentTime + t + .05); } catch (e) { } } };
+    live.add(h); return h;
+  }
+  const metal = (base, vol = .1, when = 0) => [1, 2.76, 5.4, 8.9].forEach((m, i) => tone(base * m, .5 - i * .08, 'sine', vol / (i + 1), when));
+  return {
+    stopAll() { live.forEach(h => h.stop(.2)); },
+    /* running tap water: bubbly band noise + random droplets */
+    water(sc, ms = 2000) {
+      const w = loop({ freq: 1400, q: .7, vol: .045, wobble: .35, wobRate: 7 }), w2 = loop({ type: 'lowpass', freq: 500, vol: .03 });
+      const iv = setInterval(() => { if (sc.dead) return; tone(rand(600, 1300), .07, 'sine', .03, 0, rand(1.4, 2)); }, 140);
+      setTimeout(() => { clearInterval(iv); w.stop(.5); w2.stop(.5); }, ms);
+    },
+    /* gas stove: click-click-click, whoosh, then a soft flame roar that keeps going */
+    ignite(sc) {
+      [0, .12, .24].forEach(t => { tone(2600, .018, 'square', .08, t); noise(.03, .12, 3500, 2, t); });
+      noise(.5, .12, 600, .6, .36); tone(120, .5, 'sine', .06, .36, 1.6);
+      const f = loop({ type: 'lowpass', freq: 380, q: .5, vol: .05, fade: .8, wobble: .2, wobRate: 1.3 });
+      const iv = setInterval(() => { if (!sc || sc.dead || f.dead) { clearInterval(iv); f.stop(); } }, 400);
+      return f;
+    },
+    /* frying: hiss + random oil crackles; returns a handle with burst() and stop() */
+    sizzle(sc) {
+      const hiss = loop({ type: 'highpass', freq: 3200, q: .5, vol: .045, fade: .6, wobble: .15, wobRate: .7 });
+      const mid = loop({ type: 'bandpass', freq: 1800, q: .8, vol: .02, fade: .6 });
+      const iv = setInterval(() => { if (sc.dead) { stop(); return; } const n = randi(1, 3); for (let i = 0; i < n; i++) noise(.012 + Math.random() * .02, rand(.05, .14), rand(2500, 6000), 3, Math.random() * .1); }, 90);
+      function stop() { clearInterval(iv); hiss.stop(.6); mid.stop(.6); }
+      return { stop, burst() { const b = loop({ type: 'highpass', freq: 2500, vol: .1, fade: .05 }); setTimeout(() => b.stop(.8), 300); for (let i = 0; i < 8; i++) noise(.02, .16, rand(3000, 6000), 3, i * .04); } };
+    },
+    panClank() { metal(420, .1); noise(.06, .15, 2500, 1); },
+    plateClink() { metal(1400, .06); },
+    plop() { tone(380, .12, 'sine', .14, 0, 2.4); noise(.12, .08, 1200, 1); },
+    splashIn() { noise(.35, .16, 1100, .6); [0, .08, .16].forEach(t => tone(rand(500, 900), .08, 'sine', .05, t, 1.8)); },
+    whoosh() { noise(.35, .14, 900, .5); },
+    tick() { tone(2200, .03, 'square', .05); }
+  };
 })();
 
 </script>
